@@ -36,9 +36,8 @@ export function Premise() {
           </p>
 
           <p>
-            After sixty the curve steepens, to about 3% a year by your
-            seventies. How much strength you have at seventy is built, or lost,
-            in the twenty years before.
+            After sixty the curve steepens. How much strength you have at
+            seventy is built, or lost, in the twenty years before.
           </p>
 
           <p>

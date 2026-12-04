@@ -4,7 +4,7 @@ const reasons = [
   {
     quote: '"I want to still be doing all of this at 70."',
     answer:
-      "How fast you are losing strength, and how much of the loss is still yours to reverse.",
+      "Where each part of your strength stands today, so there is a starting number to measure against later.",
   },
   {
     quote: '"I keep getting hurt and I don\'t know why."',
@@ -14,7 +14,7 @@ const reasons = [
     quote:
       '"I stopped for a few years, or never really started. Either way, I want in."',
     answer:
-      "Which part of your strength is furthest behind, because that is where the first twelve weeks go.",
+      "Which part of your strength is furthest behind, because that is where the work starts.",
   },
   {
     quote:
@@ -23,13 +23,14 @@ const reasons = [
       "Balance and control rather than force. Those track what you are actually worried about.",
   },
   {
-    quote: '"I have a number in mind, and a date on it."',
+    quote: '"Am I doing the right things in the gym?"',
     answer:
-      "The gap between the force you can produce and the force that shows up in the lift.",
+      "Where each part of your strength stands against people your age. A part that is behind is where to look at your training.",
   },
   {
     quote: '"I need to know which limits to respect and which to attack."',
-    answer: "Which limits are structural and which are trainable.",
+    answer:
+      "Which positions are limited, by how much, and what to ask your physician or physical therapist about.",
   },
   {
     quote: '"I am losing weight. I do not want to lose strength with it."',
@@ -61,7 +62,7 @@ export function AssessmentProcess() {
             fontWeight: 600,
           }}
         >
-          Different reasons. One question.
+          People come for different reasons.
         </h2>
 
         <div className="mt-[26px] grid max-w-[900px] grid-cols-2 gap-x-10 gap-y-[14px] max-[720px]:grid-cols-1">
@@ -102,13 +103,13 @@ export function AssessmentProcess() {
 
         <p className="mt-[18px] max-w-[64ch] text-[16px] leading-[1.6] text-[var(--bs-grey-800)]">
           That is the question this company was started on. The answer begins
-          with a measurement. The assessment is the same for all eight. What
+          with a measurement. The instruments are the same for all eight. What
           changes is what the measurement is for.
         </p>
 
         <div className="mt-9">
           <Link
-            href="#contact"
+            href="#offerings"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--bs-grey-800)]"
           >
             Book an assessment

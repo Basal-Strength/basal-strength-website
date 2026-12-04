@@ -1,3 +1,16 @@
+import Link from "next/link";
+
+const footerLinks = [
+  { href: "/offerings", label: "What it costs" },
+  {
+    href: "/stories/why-strength-belongs-in-the-doctors-office",
+    label: "A physician's view",
+  },
+  { href: "/policies#refunds", label: "Refunds and no-shows" },
+  { href: "/policies#privacy", label: "Privacy" },
+  { href: "/policies#contact-details", label: "Contact" },
+];
+
 export function Footer() {
   return (
     <footer className="bg-[var(--bs-ink)] text-[var(--bs-grey-600)]">
@@ -27,9 +40,26 @@ export function Footer() {
           </p>
         </div>
 
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-600)]">
-          © 2026 Basal Strength · Austin, TX · By appointment
-        </span>
+        <div className="flex flex-col gap-4">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-x-[22px] gap-y-2"
+          >
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-400)] transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-600)]">
+            © 2026 Basal Strength · Austin, TX · By appointment
+          </span>
+        </div>
       </div>
     </footer>
   );

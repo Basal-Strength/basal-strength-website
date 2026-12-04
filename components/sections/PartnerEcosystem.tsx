@@ -13,7 +13,7 @@ const dimensions = [
   },
   {
     number: "02",
-    title: "Maximal force",
+    title: "Peak force",
     question: "The most force your muscles can produce.",
     description:
       "The most force a muscle group can produce in one position, with nothing moving. Steadying a ladder while someone climbs it, holding a door against the wind. A pull against a bar that does not give, each leg alone and then both.",
@@ -22,16 +22,16 @@ const dimensions = [
   },
   {
     number: "03",
-    title: "Expressed force",
+    title: "Force under load",
     question: "The force you can actually put into a movement.",
     description:
       "The force that arrives when several muscle groups work together and move. The suitcase into the overhead bin, the toddler up the stairs, the deadlift you are no longer sure you should attempt. We read it from bar speed under load, so nobody attempts a true maximum.",
-    rate: "Usually goes before maximal force",
+    rate: "Usually goes before peak force",
     icon: "/handoff/icons/icon-expressed-force.svg",
   },
   {
     number: "04",
-    title: "Muscle mass",
+    title: "Lean mass",
     question: "How much muscle you carry.",
     description:
       "How much muscle you carry, and the only one of the four you can see. The one in the mirror, and the first to go in a stretch of weight loss or a month off training. A DEXA scan, region by region, left against right.",
@@ -129,7 +129,7 @@ export function PartnerEcosystem() {
         <figure className="mt-[38px] w-full max-w-[820px]">
           <Image
             src="/handoff/chart-four-parts-four-rates.svg"
-            alt="Illustrative chart showing power, expressed force, maximal force and muscle mass declining at different rates with age"
+            alt="Illustrative chart showing power, force under load, peak force and lean mass declining at different rates with age"
             width={820}
             height={440}
             className="h-auto w-full rounded-md border border-[var(--bs-grey-200)]"
@@ -175,7 +175,7 @@ export function PartnerEcosystem() {
         {/* Actions */}
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
-            href="#contact"
+            href="#offerings"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--bs-grey-800)]"
           >
             Book an assessment

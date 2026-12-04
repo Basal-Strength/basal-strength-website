@@ -75,6 +75,17 @@ export function Header() {
           </Link>
 
           <Link
+            href="/offerings"
+            className={`hidden font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 lg:block ${
+              isActive("/offerings")
+                ? "text-[var(--bs-indigo)]"
+                : "text-[var(--bs-grey-600)] hover:text-[var(--bs-ink)]"
+            }`}
+          >
+            What it costs
+          </Link>
+
+          <Link
             href="/about"
             className={`hidden font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 lg:block ${
               isActive("/about")
@@ -96,7 +107,7 @@ export function Header() {
           </button>
 
           <Link
-            href="/#contact"
+            href="/#offerings"
             className="border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[14px] py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[var(--bs-grey-800)]"
             onClick={closeMenu}
           >
@@ -133,6 +144,18 @@ export function Header() {
               }`}
             >
               Method &amp; people
+            </Link>
+
+            <Link
+              href="/offerings"
+              onClick={closeMenu}
+              className={`border-b border-[var(--bs-grey-200)] py-3 font-mono text-[11px] uppercase tracking-[0.1em] ${
+                isActive("/offerings")
+                  ? "text-[var(--bs-indigo)]"
+                  : "text-[var(--bs-grey-600)]"
+              }`}
+            >
+              What it costs
             </Link>
 
             <Link

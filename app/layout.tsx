@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "../styles/offerings.css";
+import { ReviewBanner } from "@/components/layout/ReviewBanner";
+import { SourceCapture } from "@/components/ui/BookLink";
+import { JsonLd } from "@/components/ui/JsonLd";
+import {
+  businessSchema,
+  HOME_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import { Antonio, Inter_Tight } from "next/font/google";
 
 const gelasio = localFont({
@@ -39,9 +49,14 @@ const antonio = Antonio({
   variable: "--font-antonio",
 });
 
+// Site-wide defaults. Each page sets its own title, description, canonical
+// link and social preview through pageMeta() in lib/seo.ts.
 export const metadata: Metadata = {
-  title: "Basal Strength",
-  description: "The Strength Assessment, by Basal Strength.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: HOME_DESCRIPTION,
+  openGraph: { siteName: SITE_NAME, locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -54,6 +69,9 @@ export default function RootLayout({
       <body
         className={`${interTight.variable} ${antonio.variable} ${gelasio.variable} ${ibmPlexMono.variable} antialiased`}
       >
+        <JsonLd data={businessSchema()} />
+        <SourceCapture />
+        <ReviewBanner />
         {children}
       </body>
     </html>

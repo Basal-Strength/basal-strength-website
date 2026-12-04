@@ -4,29 +4,38 @@ const cases = [
   {
     tone: "prioritize",
     label: "Prioritize",
-    title: "She was landing harder on her weaker side",
+    title: "Less muscle for his height than most men his age",
     body:
-      "Thirty-eight, and a decade of injuries she suspected were connected: IT band pain, bursitis, a stress fracture. She had been through physical therapy more than once. Each round treated the one spot. On her left side she had less stability and less range, and she landed nineteen percent harder on it, hundreds of times a week.",
+      "Forty-seven. He walks twice a day and gets to the gym every couple of weeks. At seventy he wants to be hiking with his grandchildren and strong enough to lift a person if he had to. For his height, the scan ranked the muscle in his arms and legs at the 17th percentile among men his age. His grip ranked below the middle in both hands.",
     change:
-      "One pattern instead of three separate injuries, characterized precisely enough to put the work in order.",
+      "Lifting to build muscle goes first, ahead of the rest of his list.",
   },
   {
     tone: "prioritize",
     label: "Prioritize",
-    title:
-      "Nothing wrong, and the leg carrying more was the one least able to absorb it",
+    title: "Even on two legs, and the left behind on its own",
     body:
-      "Forty-four, injury free, and he wants to still be running and lifting at seventy. His force production was above the age reference, which is the answer he expected. Tested alone, his right leg matched the left. Tested together, in the two-legged jumps and lifts, the right leg produced more of the force than the left, so it was doing more than half the work on every landing. It was also the stiffer leg at hip and ankle, and the less stable one to stand on. A 5K loads that leg about 2,500 times.",
+      "Forty-seven. He runs five miles three or four times a week, and an old left knee injury limits his skiing. Jumping from both feet, his legs pushed off evenly: 248 pounds of force on the left, 250 on the right. One leg at a time, the left pulled 8.7 percent less and was the less steady to stand on with his eyes closed.",
     change:
-      "Twelve weeks of single-leg work on the right leg, starting at forty-four.",
+      "One-leg strength and balance work for the left, and a clinician's look at the knee.",
   },
   {
-    tone: "track",
-    label: "Track first",
-    title: "Ninety-second percentile, and thirty percent down in one position",
+    tone: "prioritize",
+    label: "Prioritize",
+    title: "Her right leg was as strong as the left, and less steady",
     body:
-      "She is in exceptional shape and the numbers said so. The assessment still characterized two problems she had been living with. One overhead position where her right side produced thirty percent less force. And a left hamstring that was always sore: the left leg tested weaker, and it was also the leg taking more of the load on every landing. Weaker and busier at once is a pattern that fits the soreness.",
-    change: "The choice to address both while they are still small.",
+      "Forty-one. She runs, skis and lifts, and she wants to keep her balance into her later decades. Standing on one leg, her right foot moved further than the left, most with her eyes closed. Stepping down from a low box, the right took longer to settle on all four landings. Pulling on one leg, the right produced slightly more force than the left.",
+    change:
+      "Balance practice on one leg most days, with more time on the right.",
+  },
+  {
+    tone: "prioritize",
+    label: "Start now",
+    title: "Equal strength in each leg, and the right doing more of the work",
+    body:
+      "Thirty. He lifts four or five days a week and sprints. One leg at a time, his legs pushed equally hard. Jumping from both feet, the right led on every jump, by about 13 percent. Holding a squat against a fixed bar, the left pushed less on every effort.",
+    change:
+      "One-leg jumps and one-leg strength work, so the left does its share.",
   },
 ];
 
@@ -53,7 +62,7 @@ export function VisualSummary() {
 
         <div className="mt-[28px] max-w-[64ch]">
           <p className="text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
-            A finding is only useful if it is specific enough to act on. Three
+            A finding is only useful if it is specific enough to act on. Four
             of them, anonymized.
           </p>
         </div>
@@ -105,7 +114,7 @@ export function VisualSummary() {
 
         <div className="mt-9">
           <Link
-            href="#contact"
+            href="#offerings"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--bs-grey-800)]"
           >
             Book an assessment

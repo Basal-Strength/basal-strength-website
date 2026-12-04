@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { BookLink } from "@/components/ui/BookLink";
+import { CONTACT_EMAIL, CONTACT_PHONE, INQUIRY_FORM } from "@/lib/launch";
+
 export function Contact() {
   return (
     <section
@@ -20,18 +24,23 @@ export function Contact() {
         </h2>
 
         <div className="mt-9 flex flex-wrap gap-3">
-          <a
-            href="https://form.jotform.com/262526298913062"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#offerings"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-indigo)] bg-[var(--bs-indigo)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
           >
             I want an assessment
-          </a>
+          </Link>
+
+          <BookLink
+            href={INQUIRY_FORM}
+            className="inline-flex min-h-[52px] items-center border border-[var(--bs-grey-600)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-white transition-colors hover:border-white"
+          >
+            Send an inquiry
+          </BookLink>
         </div>
 
         <p className="mt-[14px] font-mono text-[13px] tracking-[0.06em] text-[var(--bs-grey-400)]">
-          fayazjaffer@basalstrength.com
+          {CONTACT_EMAIL} · {CONTACT_PHONE}
         </p>
       </div>
     </section>

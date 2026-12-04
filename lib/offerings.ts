@@ -1,0 +1,320 @@
+// The three offerings, written once. The home page cards and the coverage
+// grid on /offerings both read from here, so they cannot disagree.
+
+import type { BookingLinkKey } from "@/lib/launch";
+
+export type OfferingKey = "baseline" | "targeted" | "deepDive";
+
+export type Offering = {
+  key: OfferingKey;
+  name: string;
+  price: string;
+  credit: string;
+  quote: string;
+  different: string;
+  entails: { time?: string; what: string }[];
+  get: string;
+  aside?: string;
+  buttons: { label: string; note?: string; link: BookingLinkKey; primary?: boolean }[];
+};
+
+export const offerings: Offering[] = [
+  {
+    key: "baseline",
+    name: "Physical Capacity Baseline",
+    price: "$300",
+    credit: "Complete on its own",
+    quote: "I want to know where I stand across my body.",
+    different:
+      "One visit places you across body composition, strength and movement, each compared with people your age and size.",
+    entails: [
+      { what: "An online questionnaire" },
+      {
+        time: "45 min",
+        what: "Visit, including a DEXA scan if you do not have one from the last 45 days",
+      },
+      { time: "30 min", what: "Debrief" },
+    ],
+    get: "A one page view of where you stand across the four areas, and a 30 minute debrief.",
+    aside: "If nothing here raises a question, this is where it stops.",
+    buttons: [{ label: "Book now", link: "baselineBook", primary: true }],
+  },
+  {
+    key: "targeted",
+    name: "Targeted Strength Assessment",
+    price: "$900",
+    credit: "Includes everything in the Baseline",
+    quote:
+      "I want to know how strong I actually am, and what is holding me back.",
+    different:
+      "Goes from where you stand to why. Strength is measured directly, upper body and lower, concentrated on your goal or your injury, and you leave with a roadmap.",
+    entails: [
+      { time: "30 min", what: "Intake" },
+      {
+        time: "20 min",
+        what: "DEXA scan, if you do not have one from the last 45 days",
+      },
+      { time: "1 hour", what: "Strength assessment" },
+      { time: "30 min", what: "Debrief" },
+    ],
+    get: "A short report: where you stand, the top findings, what to work on and with whom. A 30 minute debrief.",
+    buttons: [
+      {
+        label: "I have questions",
+        note: "A free 15 minute call",
+        link: "questionsCall",
+      },
+      {
+        label: "I'm ready to book",
+        note: "An intake call. You pay on the call.",
+        link: "intakeCall",
+        primary: true,
+      },
+    ],
+  },
+  {
+    key: "deepDive",
+    name: "Deep Dive Strength Assessment",
+    price: "$1,500",
+    credit: "Includes everything in the Baseline",
+    quote:
+      "I want the whole picture of my strength: how it holds up when I move, what is holding me back, and whether working on it changes anything.",
+    different:
+      "Everything in the Targeted assessment, plus your strength in motion under load, each limb read on its own, and a re-measure to see whether the work changed anything.",
+    entails: [
+      { time: "30 min", what: "Intake" },
+      {
+        time: "20 min",
+        what: "DEXA scan, if you do not have one from the last 45 days",
+      },
+      { time: "2 hours", what: "Strength assessment" },
+      { time: "1 hour", what: "Debrief" },
+    ],
+    get: "The Strength Assessment Report and Appendix as PDFs, a one hour debrief, and the re-measure.",
+    aside:
+      "Lifting under load takes a level of training behind you. We confirm you qualify before booking.",
+    buttons: [
+      {
+        label: "I have questions",
+        note: "A free 15 minute call",
+        link: "questionsCall",
+      },
+      {
+        label: "I'm ready to book",
+        note: "An intake call. You pay on the call.",
+        link: "intakeCall",
+        primary: true,
+      },
+    ],
+  },
+];
+
+export const frame =
+  "Each of these stands on its own, so pick the one that answers your question rather than working up through them. The Baseline places you across all four areas of physical capacity: body composition, aerobic fitness, strength and movement. Aerobic fitness is brought in from your watch or a lab result. We do not measure it. The two assessments read deeper into your strength, and going deeper is for a question the Baseline leaves open.";
+
+export const notSureYet =
+  "Not sure yet? Start with the Baseline, what you pay for it counts toward either assessment if you book within 30 days of your debrief.";
+
+export const resultsLine =
+  "Results reach you within 5 business days of your session, for all three.";
+
+// The coverage grid. One row per reading, one cell per offering.
+// `none` marks a reading that is not taken. `inst` is what it is measured with.
+export type Cell = { text: string; inst?: string; none?: boolean };
+
+export type Row = {
+  key: string;
+  label: string;
+  group?: string;
+  sub?: boolean;
+  cells: Record<OfferingKey, Cell>;
+};
+
+const NOT_MEASURED: Cell = { text: "Not measured", none: true };
+const NOT_INCLUDED: Cell = { text: "Not included", none: true };
+
+export const rows: Row[] = [
+  {
+    key: "bodycomp",
+    label: "Body composition",
+    cells: {
+      baseline: {
+        text: "Muscle, fat and bone, region by region.",
+        inst: "DEXA scan",
+      },
+      targeted: {
+        text: "Muscle, fat and bone, region by region.",
+        inst: "DEXA scan",
+      },
+      deepDive: {
+        text: "Muscle, fat and bone, region by region.",
+        inst: "DEXA scan",
+      },
+    },
+  },
+  {
+    key: "lean",
+    label: "Lean mass",
+    group: "Strength",
+    sub: true,
+    cells: {
+      baseline: {
+        text: "From the scan, with how you compare to others.",
+        inst: "DEXA scan",
+      },
+      targeted: {
+        text: "Analysed region by region alongside the force you produce.",
+        inst: "DEXA scan read with the force plate results",
+      },
+      deepDive: {
+        text: "The same analysis as the Targeted assessment.",
+        inst: "DEXA scan read with the force plate results",
+      },
+    },
+  },
+  {
+    key: "peak",
+    label: "Peak force",
+    sub: true,
+    cells: {
+      baseline: {
+        text: "Grip strength, with how you compare to others.",
+        inst: "Hand dynamometer",
+      },
+      targeted: {
+        text: "Lower body, with how you compare to others. Upper body measured, with no published group to compare it against.",
+        inst: "VALD ForceDecks · handheld dynamometry",
+      },
+      deepDive: {
+        text: "The same, plus further measurements that read each limb on its own.",
+        inst: "VALD ForceDecks · handheld dynamometry",
+      },
+    },
+  },
+  {
+    key: "power",
+    label: "Power",
+    sub: true,
+    cells: {
+      baseline: NOT_MEASURED,
+      targeted: {
+        text: "How you compare to others.",
+        inst: "VALD ForceDecks",
+      },
+      deepDive: {
+        text: "How you compare, plus further measurements of how you produce the jump and whether both legs contribute evenly to it.",
+        inst: "VALD ForceDecks",
+      },
+    },
+  },
+  {
+    key: "load",
+    label: "Force under load",
+    sub: true,
+    cells: {
+      baseline: NOT_MEASURED,
+      targeted: NOT_MEASURED,
+      deepDive: {
+        text: "What happens when you lift a loaded bar: how fast it moves, whether each rep matches the last, and whether your left and right sides share the work evenly. Bar speed, the force through the plates and what the practitioner sees are combined into one read.",
+        inst: "VBT bar speed sensor · VALD ForceDecks · practitioner observation",
+      },
+    },
+  },
+  {
+    key: "movement",
+    label: "Movement",
+    cells: {
+      baseline: {
+        text: "Shoulders and hips.",
+        inst: "Range of motion captured on video",
+      },
+      targeted: {
+        text: "Shoulders, hips, hamstrings and ankles, measured and reviewed by the practitioner. Balance.",
+        inst: "Goniometer · VALD ForceDecks",
+      },
+      deepDive: {
+        text: "Shoulders, hips, hamstrings and ankles, plus further joints measured, chosen for your goal or your injury. Balance.",
+        inst: "Goniometer · VALD ForceDecks",
+      },
+    },
+  },
+  {
+    key: "roadmap",
+    label: "Roadmap",
+    cells: {
+      baseline: NOT_INCLUDED,
+      targeted: {
+        text: "What to work on first, in what order, and who to do it with.",
+      },
+      deepDive: {
+        text: "What to work on, in what order, and who to do it with, staged across everything the assessment found and checked at the re-measure.",
+      },
+    },
+  },
+  {
+    key: "again",
+    label: "Measured again",
+    cells: {
+      baseline: NOT_INCLUDED,
+      targeted: NOT_INCLUDED,
+      deepDive: {
+        text: "Included, 12 to 16 weeks later, on the findings you worked on.",
+      },
+    },
+  },
+];
+
+export const bands = {
+  compared: {
+    label: "How you are compared",
+    tag: "In all three",
+    text: "Every measure is placed twice. Once against people of your age and sex, and once against people of your size, because a number that looks low for an adult can be ordinary for someone built like you. That is what tells you where you are ahead and where you might be behind.",
+  },
+  aerobic: {
+    label: "Aerobic fitness",
+    tag: "Brought in, not measured",
+    text: "Basal Strength does not measure aerobic fitness. We take your VO2 max from what you already have, a watch estimate or a lab result, and mark it with its source wherever it is shown. If you have neither, we can point you to a lab and you pay the lab directly.",
+  },
+  run: {
+    label: "How it is run",
+    baseline: "The same measurements for everyone",
+    tag: "In the Targeted assessment and the Deep Dive",
+    lines: [
+      {
+        lead: "The session is designed for you.",
+        text: "Which movements you do, and how far each one is taken, is settled before you arrive, from your injury restrictions, how much training you have behind you, your goals and the sport you play.",
+      },
+      {
+        lead: "What the practitioner sees goes in the report.",
+        text: "Someone with a physical therapy background runs the measurements with you, and their observations sit beside the numbers.",
+      },
+    ],
+  },
+};
+
+export const notes: { k: string; v: string }[] = [
+  {
+    k: "Reading plus",
+    v: "Where a cell reads plus, those are further measurements taken on the day and analysed, not a second look at the same numbers. The line under each reading names what it was measured with.",
+  },
+  {
+    k: "Roadmap",
+    v: "The order of work, not a training program. Your trainer or physical therapist builds the program from it.",
+  },
+  {
+    k: "Re-measure",
+    v: "Included in the Deep Dive at 12 to 16 weeks, covering the findings your plan had you working on, to see whether they moved. It is not a full repeat.",
+  },
+  {
+    k: "The scan",
+    v: "A DEXA scan is part of all three, unless you already have one from the last 45 days, in which case we use yours. In the Baseline it sits inside the 45 minute visit. In the two assessments it is a 20 minute step of its own.",
+  },
+  {
+    k: "Baseline credit",
+    v: "What you pay for the Baseline counts toward either assessment, if you book it within 30 days of your Baseline debrief.",
+  },
+  {
+    k: "Results",
+    v: "Within 5 business days of your session, for all three.",
+  },
+];

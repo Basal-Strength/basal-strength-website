@@ -1,6 +1,14 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
+import { pageMeta, PAGES } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "About the founder · Basal Strength",
+  description:
+    "Why Fayaz Jaffer started Basal Strength: a back that hurt at forty, a knee repaired twice, and the measurements that showed what to work on.",
+  path: PAGES.about,
+});
 
 export default function AboutPage() {
   return (
@@ -71,7 +79,7 @@ export default function AboutPage() {
                   In December 2024 I sat on a surfboard in Santa Teresa. Four
                   years of work, to understand how to fix the asymmetries, learn
                   the right movements and gain the strength to do a thing I
-                  loved. I said a silent prayer of thanks for the opportunity to
+                  loved. I said a quiet prayer of thanks for the opportunity to
                   be the Dad on the wave, with my son and daughter looking on.
                 </p>
               </div>
@@ -118,7 +126,7 @@ export default function AboutPage() {
               <figcaption className="mt-[10px] font-mono text-[11px] tracking-[0.06em] text-[var(--bs-grey-600)]">
                 Percent change from November 2025. Muscle: leg lean mass, DEXA,
                 four dates. Force: peak force, dynamometer, five dates. Right
-                leg not tested in August.
+                leg not measured in August.
               </figcaption>
             </figure>
 
@@ -143,8 +151,9 @@ export default function AboutPage() {
               <p>
                 I spent twenty-one years at EY and left as a partner. Basal
                 Strength came after, but the work behind it started at forty, on
-                my own body. I am not a clinician. That is why a physical
-                therapist is in the room for every session, and why the report
+                my own body. I am not a clinician. That is why someone with a
+                physical therapy background is in the room for every session,
+                and why the report
                 is built to give your physician what they need.
               </p>
             </div>

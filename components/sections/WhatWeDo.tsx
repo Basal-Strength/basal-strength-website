@@ -32,18 +32,16 @@ export function WhatWeDo() {
             sometimes your VO2. What your body can actually do, how much force
             it produces, how quickly, and how evenly across the two sides, is
             not on the panel. Whether you will still get down on the floor with
-            a grandchild and back up unaided is not on it either, and it is
-            answerable decades early.
+            a grandchild and back up unaided is not on it either.
           </p>
 
           <p>
-            We built an assessment that measures it. The instruments came out
-            of elite sport, where professional athletes were measured this way
-            and nobody else was. They have come down in cost and up in
-            precision, and we have adapted the tests so someone who has never
-            trained can be measured as reliably as an athlete: no maximal
-            attempt required, the technique taken out of the number, and each
-            test scaled to what you can safely do. That puts strength in the
+            We built an assessment that measures it. The instruments were once
+            used only on professional athletes. They have come down in cost and
+            up in precision, and we have adapted the movements so someone who has
+            never trained can be measured reliably: no maximal attempt
+            required, the technique taken out of the number, and each movement
+            scaled to what you can safely do. That puts strength in the
             same conversation as your labs, a number with a source, tracked
             over time, read by your physician.
           </p>

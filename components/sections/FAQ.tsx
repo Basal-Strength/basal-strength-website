@@ -1,4 +1,5 @@
-const faqs = [
+// Also read by the home page's structured data, so the two cannot disagree.
+export const faqs = [
   {
     question: "Do you diagnose or treat?",
     answer:
@@ -20,14 +21,14 @@ const faqs = [
       "No. Most people book directly. If a physician or a physical therapist sent you, tell us who, and we will build their questions into the session.",
   },
   {
-    question: "What happens after the test?",
+    question: "What happens after the assessment?",
     answer:
-      "We walk you through the report together and set a retest date, twelve to sixteen weeks out. At the retest we measure the areas you were working on and say whether the change clears the measure's margin of error.",
+      "Your results reach you within 5 business days, and we walk you through them together in a debrief. The Deep Dive includes a re-measure 12 to 16 weeks later. At the re-measure we measure the areas you were working on and say whether the change clears the measure's margin of error.",
   },
   {
-    question: "What if a test is not safe for me?",
+    question: "What if a movement is not safe for me?",
     answer:
-      "We do not run it. A physical therapist is in the room for the whole session, every test is scaled to your ability, and the report names anything we skipped and why.",
+      "We do not run it. Someone with a physical therapy background is in the room for the whole session, every movement is scaled to your ability, and the report names anything we skipped and why.",
   },
 ];
 
@@ -39,7 +40,7 @@ export function FAQ() {
     >
       <div className="mx-auto max-w-[1200px] px-8 py-[86px] max-sm:px-[18px]">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
-          § 06 · FAQ
+          § 07 · FAQ
         </span>
 
         <h2

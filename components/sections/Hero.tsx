@@ -30,6 +30,12 @@ export function Hero() {
 
         <div className="mt-[30px] max-w-[690px] space-y-[16px] text-[17px] leading-[1.6] text-[var(--bs-grey-200)]">
           <p>
+            Basal Strength measures physical capacity for adults in Austin,
+            Texas: body composition, strength and movement, with strength
+            measured in depth.
+          </p>
+
+          <p>
             We measure how strong you are and compare it with what you want your
             body to keep doing. The answer is three things: where you stand,
             what is in the way, and what to work on before anything else.
@@ -40,11 +46,11 @@ export function Hero() {
             where you need to be, and what to hold to stay there.
           </p>
 
-          <p>Then we set a date and measure again.</p>
+          <p>In the Deep Dive, we set a date and measure again.</p>
         </div>
 
         <Link
-          href="#contact"
+          href="#offerings"
           className="mt-[30px] inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
         >
           Book an assessment
