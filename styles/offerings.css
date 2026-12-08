@@ -121,6 +121,140 @@
   margin-top: 12px;
 }
 
+/* The arcs above the offerings: the Baseline is included in both assessments.
+   Wide screens only; the stacked cards say it in their own line. The arcs
+   wipe in from the Baseline the first time they are scrolled into view. */
+.of-arc {
+  display: none;
+}
+@media (min-width: 981px) {
+  .of-arc {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+  .of-arc.of-arc-grid {
+    grid-template-columns: minmax(132px, 0.46fr) 3fr;
+  }
+  .of-arc.of-arc-grid .of-arc-in {
+    grid-column: 2;
+  }
+  .of-arc + .of-cards,
+  .of-arc + .of-grid {
+    margin-top: 0;
+  }
+  .of-arc-in {
+    position: relative;
+    height: 110px;
+  }
+  .of-arc-wipe {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(-30px 0 -10px 0);
+    transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
+  }
+  .of-arc-wipe svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .of-arc-in path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .of-arc-glow {
+    stroke: var(--bs-indigo);
+    stroke-opacity: 0.16;
+    stroke-width: 9;
+  }
+  .of-arc-line {
+    stroke-width: 2.5;
+  }
+  .of-arc-dot {
+    position: absolute;
+    left: 16.667%;
+    bottom: 1px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--bs-indigo);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 0 7px rgba(123, 123, 255, 0.24);
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .of-arc-tip {
+    position: absolute;
+    bottom: 2px;
+    width: 12px;
+    height: 9px;
+    margin-left: -6px;
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .of-arc-in .of-arc-tip path {
+    fill: var(--bs-indigo-deep);
+    stroke: none;
+  }
+  .of-arc-t2 {
+    left: 50%;
+    transition-delay: 0.85s;
+  }
+  .of-arc-t3 {
+    left: 83.333%;
+    transition-delay: 1.25s;
+  }
+  .of-arc-lbl {
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    transform: translateX(-50%);
+    padding: 5px 13px;
+    border: 1px solid var(--bs-indigo);
+    border-radius: 999px;
+    background: var(--bs-indigo-soft);
+    font-family: var(--bs-font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bs-indigo-deep);
+    white-space: nowrap;
+    transition:
+      opacity 0.4s ease 0.7s,
+      transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s;
+  }
+
+  /* Before the arcs have been seen: nothing drawn yet. */
+  .of-arc-in[data-arc="pre"] .of-arc-wipe {
+    clip-path: inset(-30px 100% -10px 0);
+  }
+  .of-arc-in[data-arc="pre"] .of-arc-dot {
+    transform: scale(0);
+  }
+  .of-arc-in[data-arc="pre"] .of-arc-tip {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .of-arc-in[data-arc="pre"] .of-arc-lbl {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .of-arc-wipe,
+  .of-arc-dot,
+  .of-arc-tip,
+  .of-arc-lbl {
+    transition: none !important;
+  }
+}
+
 /* Buttons */
 .of-acts {
   display: flex;
@@ -203,15 +337,17 @@
   padding: 17px 14px 17px 0;
   border-bottom: 1px solid var(--bs-grey-200);
 }
+/* A category with parts under it: the category reads as the other
+   categories do, and each part sits indented beneath it. */
 .of-rl .of-grp {
   display: block;
-  color: var(--bs-indigo-deep);
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
-.of-rl.of-subrow {
-  padding-left: 13px;
-  border-left: 2px solid var(--bs-indigo-soft);
-  color: var(--bs-grey-800);
+.of-rl .of-sublbl {
+  display: block;
+  padding-left: 14px;
+  font-weight: 400;
+  color: var(--bs-grey-600);
 }
 .of-cell {
   padding: 17px 15px;
@@ -223,6 +359,26 @@
 }
 .of-cell .of-lbl {
   display: none;
+}
+.of-cell .of-pts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.of-cell .of-pts li {
+  position: relative;
+  padding-left: 14px;
+}
+.of-cell .of-pts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--bs-indigo);
 }
 .of-cell .of-inst {
   display: block;

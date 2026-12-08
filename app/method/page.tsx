@@ -1,6 +1,9 @@
+import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
 import { PageFaqs } from "@/components/sections/PageFaqs";
+import { PartnerEcosystem } from "@/components/sections/PartnerEcosystem";
+import { PhysicianView } from "@/components/sections/PhysicianView";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { methodFaqs } from "@/lib/faqs";
 import { samples } from "@/lib/launch";
@@ -41,44 +44,6 @@ const steps = [
     description:
       "We compare you to you. Every measure carries a margin of error, and we only call something a change when it clears that margin.",
     when: "12 to 16 weeks · Deep Dive",
-  },
-];
-
-const reportRows = [
-  {
-    label: "Power",
-    value: "48th percentile",
-  },
-  {
-    label: "Peak force",
-    value: "98th percentile",
-  },
-  {
-    label: "Force under load",
-    value: "below what peak force predicts",
-    accent: true,
-  },
-  {
-    label: "Lean mass · DEXA",
-    value: "63rd percentile, age & sex",
-  },
-  {
-    label: "Limiters",
-    value: (
-      <>
-        R hip int. rotation 22° vs 40° ref
-        <br />
-        19% landing difference, L vs R
-      </>
-    ),
-  },
-  {
-    label: "Order of work",
-    value: "Prioritize · Track first · On hold",
-  },
-  {
-    label: "Next measurement",
-    value: "12 to 16 weeks",
   },
 ];
 
@@ -153,6 +118,10 @@ export default function MethodPage() {
           </div>
         </section>
 
+        <PartnerEcosystem />
+
+        <PhysicianView />
+
         <section
           id="report"
           className="border-b border-[var(--bs-grey-200)] bg-white"
@@ -209,34 +178,27 @@ export default function MethodPage() {
                 </div>
               </div>
 
-              <div className="bg-[var(--bs-ink)] px-[30px] py-[34px] text-white">
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--bs-indigo)]">
-                  Sample · four parts vs. reference
-                </div>
+              <figure className="min-w-0">
+                <a
+                  href={samples.report.url ?? undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border border-[var(--bs-grey-200)] bg-white p-5 transition-colors hover:border-[var(--bs-ink)] max-sm:p-3"
+                >
+                  <Image
+                    src="/samples/sample-where-you-stand-robert.png"
+                    alt="Page two of the sample report, Where you stand: each part of strength with its rating, its percentile, the left and right difference and the finding it belongs to"
+                    width={1420}
+                    height={1945}
+                    className="h-auto w-full"
+                  />
+                </a>
 
-                <div className="mt-5">
-                  {reportRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex justify-between gap-5 border-b border-[var(--bs-grey-800)] py-[11px] last:border-b-0"
-                    >
-                      <span className="pt-[2px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--bs-grey-600)]">
-                        {row.label}
-                      </span>
-
-                      <span
-                        className={`text-right font-mono text-[13px] leading-[1.45] ${
-                          row.accent
-                            ? "text-[var(--bs-indigo)]"
-                            : "text-[var(--bs-grey-200)]"
-                        }`}
-                      >
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                <figcaption className="mt-[10px] font-mono text-[11px] leading-[1.5] tracking-[0.06em] text-[var(--bs-grey-600)]">
+                  Page 2 of 7 in the sample report: Where you stand. One real
+                  client, de-identified. Select it to open the whole report.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>

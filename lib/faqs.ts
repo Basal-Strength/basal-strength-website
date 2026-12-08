@@ -1,7 +1,6 @@
 // The questions answered on the offerings and Method pages. Prices and the
 // credit rule are read from lib/offerings.ts, so an answer cannot disagree
-// with the cards above it. The home page's own questions are in
-// components/sections/FAQ.tsx.
+// with the cards above it.
 
 import { notes, offerings } from "@/lib/offerings";
 
@@ -60,5 +59,20 @@ export const methodFaqs: Faq[] = [
     question: "Do I need to have trained before?",
     answer:
       "No, for the Baseline and the Targeted assessment. The movements are scaled to what you can safely do, and none needs a maximal attempt. The Deep Dive includes lifting under load, so we confirm you have enough training behind you before you book.",
+  },
+  {
+    question: "Do I need a referral?",
+    answer:
+      "No. Most people book directly. If a physician or a physical therapist sent you, tell us who, and we will build their questions into the session.",
+  },
+  {
+    question: "What happens after the assessment?",
+    answer:
+      "Your results reach you within 5 business days, and we walk you through them together in a debrief. The Deep Dive includes a re-measure 12 to 16 weeks later. At the re-measure we measure the areas you were working on and say whether the change clears the measure's margin of error.",
+  },
+  {
+    question: "What if a movement is not safe for me?",
+    answer:
+      "We do not run it. Someone with a physical therapy background is in the room for the whole session, every movement is scaled to your ability, and the report names anything we skipped and why.",
   },
 ];

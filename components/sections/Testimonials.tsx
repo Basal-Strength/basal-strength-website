@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { REVIEW, testimonials } from "@/lib/launch";
 
@@ -21,24 +22,40 @@ export function Testimonials() {
             <Placeholder owed="Testimonials. Only from real clients who have agreed, in their own words. None on file yet, so this section does not appear on the live site." />
           </div>
         ) : (
-          <div className="mt-8 grid gap-10 md:grid-cols-2">
+          <div className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((item) => (
               <figure
-                key={item.quote}
-                className="border-l-2 border-[var(--bs-indigo)] pl-[18px]"
+                key={item.name}
+                className="flex flex-col border-t-2 border-[var(--bs-indigo)] pt-5"
               >
-                <blockquote
-                  className="text-[20px] italic leading-[1.4] text-[var(--bs-ink)]"
-                  style={{
-                    fontFamily: "var(--font-gelasio), Gelasio, Georgia, serif",
-                  }}
-                >
-                  &ldquo;{item.quote}&rdquo;
-                </blockquote>
+                <figcaption className="flex items-center gap-4">
+                  {item.photo && (
+                    <Image
+                      src={item.photo}
+                      alt={item.photoAlt ?? ""}
+                      width={160}
+                      height={160}
+                      className="h-[76px] w-[76px] shrink-0 rounded-full border border-[var(--bs-grey-200)] object-cover"
+                    />
+                  )}
 
-                <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--bs-grey-600)]">
-                  {item.attribution}
+                  <span className="font-mono text-[11px] uppercase leading-[1.5] tracking-[0.1em] text-[var(--bs-grey-600)]">
+                    <b className="block text-[12.5px] font-medium text-[var(--bs-ink)]">
+                      {item.name}
+                    </b>
+                    {item.descriptor}
+                  </span>
                 </figcaption>
+
+                <blockquote className="mt-5 flex flex-col gap-3 text-[16px] leading-[1.6] text-[var(--bs-grey-800)]">
+                  {item.quote.split("\n\n").map((paragraph, index, all) => (
+                    <p key={index}>
+                      {index === 0 && "\u201C"}
+                      {paragraph}
+                      {index === all.length - 1 && "\u201D"}
+                    </p>
+                  ))}
+                </blockquote>
               </figure>
             ))}
           </div>

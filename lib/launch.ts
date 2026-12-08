@@ -4,9 +4,14 @@
 
 // Review mode marks unfinished pieces on the page. It is on in local
 // development and on Vercel preview deployments, and off in production.
-export const REVIEW: boolean = process.env.VERCEL_ENV
-  ? process.env.VERCEL_ENV !== "production"
-  : process.env.NODE_ENV !== "production" || process.env.REVIEW === "1";
+// REVIEW=1 turns it on anywhere, so a separate Vercel project can serve a
+// review copy from its production address: banner and placeholders shown,
+// search engines blocked.
+export const REVIEW: boolean =
+  process.env.REVIEW === "1" ||
+  (process.env.VERCEL_ENV
+    ? process.env.VERCEL_ENV !== "production"
+    : process.env.NODE_ENV !== "production");
 
 // The inquiry form the site linked to before launch. A booking link that has
 // not been filled in falls back to it in production, so no button is dead.
@@ -62,8 +67,19 @@ export const SOURCE_PARAM = "src";
 
 // Testimonials: only from real clients who have agreed. Never written.
 // Signed with the full name where the client agrees to it, otherwise the
-// first name.
-export type Testimonial = { quote: string; attribution: string };
+// first name, and a short descriptor. Never an age: the anonymized cases on
+// the home page open with one, and two of those people also gave a
+// testimonial. Use each client's longer version, as they approved it.
+export type Testimonial = {
+  name: string;
+  // A short descriptor in the client's own choice of words. Optional.
+  descriptor?: string;
+  // Paragraphs separated by a blank line.
+  quote: string;
+  // A picture the client agreed to, square, in /public/testimonials.
+  photo?: string;
+  photoAlt?: string;
+};
 export const testimonials: Testimonial[] = [];
 
 // Samples shown on the Method page. null until the file is on the site.

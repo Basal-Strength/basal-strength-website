@@ -119,8 +119,14 @@ export const resultsLine =
   "Results reach you within 5 business days of your session, for all three.";
 
 // The coverage grid. One row per reading, one cell per offering.
-// `none` marks a reading that is not taken. `inst` is what it is measured with.
-export type Cell = { text: string; inst?: string; none?: boolean };
+// `none` marks a reading that is not taken, and carries `text`. A reading that
+// is taken lists its `points`. `inst` is what it is measured with.
+export type Cell = {
+  text?: string;
+  points?: string[];
+  inst?: string;
+  none?: boolean;
+};
 
 export type Row = {
   key: string;
@@ -139,15 +145,24 @@ export const rows: Row[] = [
     label: "Body composition",
     cells: {
       baseline: {
-        text: "Muscle, fat and bone, region by region.",
+        points: [
+          "Muscle, fat and bone",
+          "Region by region",
+        ],
         inst: "DEXA scan",
       },
       targeted: {
-        text: "Muscle, fat and bone, region by region.",
+        points: [
+          "Muscle, fat and bone",
+          "Region by region",
+        ],
         inst: "DEXA scan",
       },
       deepDive: {
-        text: "Muscle, fat and bone, region by region.",
+        points: [
+          "Muscle, fat and bone",
+          "Region by region",
+        ],
         inst: "DEXA scan",
       },
     },
@@ -159,15 +174,23 @@ export const rows: Row[] = [
     sub: true,
     cells: {
       baseline: {
-        text: "From the scan, with how you compare to others.",
+        points: [
+          "From the scan",
+          "How you compare to others",
+        ],
         inst: "DEXA scan",
       },
       targeted: {
-        text: "Analysed region by region alongside the force you produce.",
+        points: [
+          "Analysed region by region",
+          "Read alongside the force you produce",
+        ],
         inst: "DEXA scan read with the force plate results",
       },
       deepDive: {
-        text: "The same analysis as the Targeted assessment.",
+        points: [
+          "The same analysis as the Targeted assessment",
+        ],
         inst: "DEXA scan read with the force plate results",
       },
     },
@@ -178,15 +201,24 @@ export const rows: Row[] = [
     sub: true,
     cells: {
       baseline: {
-        text: "Grip strength, with how you compare to others.",
+        points: [
+          "Grip strength",
+          "How you compare to others",
+        ],
         inst: "Hand dynamometer",
       },
       targeted: {
-        text: "Lower body, with how you compare to others. Upper body measured, with no published group to compare it against.",
+        points: [
+          "Lower body, with how you compare to others",
+          "Upper body, with no published group to compare it against",
+        ],
         inst: "VALD ForceDecks · handheld dynamometry",
       },
       deepDive: {
-        text: "The same, plus further measurements that read each limb on its own.",
+        points: [
+          "Everything in the Targeted assessment",
+          "Further measurements that read each limb on its own",
+        ],
         inst: "VALD ForceDecks · handheld dynamometry",
       },
     },
@@ -198,11 +230,17 @@ export const rows: Row[] = [
     cells: {
       baseline: NOT_MEASURED,
       targeted: {
-        text: "How you compare to others.",
+        points: [
+          "How you compare to others",
+        ],
         inst: "VALD ForceDecks",
       },
       deepDive: {
-        text: "How you compare, plus further measurements of how you produce the jump and whether both legs contribute evenly to it.",
+        points: [
+          "How you compare to others",
+          "How you produce the jump",
+          "Whether both legs contribute evenly to it",
+        ],
         inst: "VALD ForceDecks",
       },
     },
@@ -215,7 +253,12 @@ export const rows: Row[] = [
       baseline: NOT_MEASURED,
       targeted: NOT_MEASURED,
       deepDive: {
-        text: "What happens when you lift a loaded bar: how fast it moves, whether each rep matches the last, and whether your left and right sides share the work evenly. Bar speed, the force through the plates and what the practitioner sees are combined into one read.",
+        points: [
+          "How fast a loaded bar moves when you lift it",
+          "Whether each rep matches the last",
+          "Whether your left and right sides share the work evenly",
+          "Bar speed, the force through the plates and what the practitioner sees, combined into one read",
+        ],
         inst: "VBT bar speed sensor · VALD ForceDecks · practitioner observation",
       },
     },
@@ -225,15 +268,25 @@ export const rows: Row[] = [
     label: "Movement",
     cells: {
       baseline: {
-        text: "Shoulders and hips.",
+        points: [
+          "Shoulders and hips",
+        ],
         inst: "Range of motion captured on video",
       },
       targeted: {
-        text: "Shoulders, hips, hamstrings and ankles, measured and reviewed by the practitioner. Balance.",
+        points: [
+          "Shoulders, hips, hamstrings and ankles",
+          "Measured and reviewed by the practitioner",
+          "Balance",
+        ],
         inst: "Goniometer · VALD ForceDecks",
       },
       deepDive: {
-        text: "Shoulders, hips, hamstrings and ankles, plus further joints measured, chosen for your goal or your injury. Balance.",
+        points: [
+          "Shoulders, hips, hamstrings and ankles",
+          "Further joints, chosen for your goal or your injury",
+          "Balance",
+        ],
         inst: "Goniometer · VALD ForceDecks",
       },
     },
@@ -244,10 +297,18 @@ export const rows: Row[] = [
     cells: {
       baseline: NOT_INCLUDED,
       targeted: {
-        text: "What to work on first, in what order, and who to do it with.",
+        points: [
+          "What to work on first",
+          "In what order",
+          "Who to do it with",
+        ],
       },
       deepDive: {
-        text: "What to work on, in what order, and who to do it with, staged across everything the assessment found and checked at the re-measure.",
+        points: [
+          "What to work on, in what order, and who to do it with",
+          "Staged across everything the assessment found",
+          "Checked at the re-measure",
+        ],
       },
     },
   },
@@ -258,7 +319,10 @@ export const rows: Row[] = [
       baseline: NOT_INCLUDED,
       targeted: NOT_INCLUDED,
       deepDive: {
-        text: "Included, 12 to 16 weeks later, on the findings you worked on.",
+        points: [
+          "Included, 12 to 16 weeks later",
+          "On the findings you worked on",
+        ],
       },
     },
   },

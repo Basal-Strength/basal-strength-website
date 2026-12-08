@@ -44,11 +44,11 @@ export function PartnerEcosystem() {
   return (
     <section
       id="measure"
-      className="border-b border-[var(--bs-grey-200)] bg-[var(--bs-grey-50)]"
+      className="scroll-mt-16 border-b border-[var(--bs-grey-200)] bg-[var(--bs-grey-50)]"
     >
       <div className="mx-auto max-w-[1200px] px-8 py-[86px] max-sm:px-[18px]">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
-          § 03 · What we measure
+          Method &amp; people · What we measure
         </span>
 
         <h2
@@ -175,14 +175,14 @@ export function PartnerEcosystem() {
         {/* Actions */}
         <div className="mt-9 flex flex-wrap gap-3">
           <Link
-            href="#offerings"
+            href="/#offerings"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-[var(--bs-grey-800)]"
           >
             Book an assessment
           </Link>
 
           <Link
-            href="/method#report"
+            href="#report"
             className="inline-flex min-h-[52px] items-center border border-[var(--bs-ink)] px-[22px] font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--bs-ink)] transition-colors hover:bg-[var(--bs-grey-100)]"
           >
             See a sample report

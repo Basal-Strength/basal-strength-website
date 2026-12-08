@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BaselineArc } from "@/components/sections/BaselineArc";
 import {
   OfferingButtons,
   OfferingGet,
@@ -15,7 +16,7 @@ export function Offerings() {
     >
       <div className="mx-auto max-w-[1200px] px-8 py-[86px] max-sm:px-[18px]">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
-          § 06 · What it costs
+          § 06 · How to start
         </span>
 
         <h2
@@ -31,6 +32,8 @@ export function Offerings() {
         <div className="mt-[28px] max-w-[66ch] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
           <p>{frame}</p>
         </div>
+
+        <BaselineArc />
 
         <div className="of-cards">
           {offerings.map((offering) => (

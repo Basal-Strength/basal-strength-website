@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
+import { BaselineArc } from "@/components/sections/BaselineArc";
 import {
   OfferingButtons,
   OfferingGet,
@@ -74,6 +75,8 @@ export default function OfferingsPage() {
               <p>{frame}</p>
             </div>
 
+            <BaselineArc className="of-arc-grid" />
+
             <div className="of-grid">
               {/* Row labels: wide screens only */}
               <div className="of-rl of-c1 of-r2">{bands.compared.label}</div>
@@ -87,7 +90,11 @@ export default function OfferingsPage() {
                   }`}
                 >
                   {row.group && <span className="of-grp">{row.group}</span>}
-                  {row.label}
+                  {row.sub ? (
+                    <span className="of-sublbl">{row.label}</span>
+                  ) : (
+                    row.label
+                  )}
                 </div>
               ))}
 
@@ -143,7 +150,11 @@ export default function OfferingsPage() {
                           {cell.none ? (
                             <span className="of-none">{cell.text}</span>
                           ) : (
-                            cell.text
+                            <ul className="of-pts">
+                              {cell.points?.map((point) => (
+                                <li key={point}>{point}</li>
+                              ))}
+                            </ul>
                           )}
                           {cell.inst && (
                             <span className="of-inst">{cell.inst}</span>

@@ -1,51 +1,86 @@
+import Image from "next/image";
+import Link from "next/link";
+
+// The short founder story for the home page. The whole of it is on /about,
+// and the two must agree on every fact.
 export function Founder() {
   return (
-    <section id="founder" className="border-b border-[var(--bs-border)] bg-white">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-28 lg:grid-cols-[0.85fr_1.15fr] lg:px-12">
-        <div>
-          <p className="bs-eyebrow mb-8 text-[var(--bs-indigo)]">
-            § 06 · FOUNDER
-          </p>
+    <section
+      id="founder"
+      className="scroll-mt-16 border-b border-[var(--bs-grey-200)] bg-[var(--bs-grey-50)]"
+    >
+      <div className="mx-auto max-w-[1200px] px-8 py-[86px] max-sm:px-[18px]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
+          § 05 · The founder
+        </span>
 
-          <div className="min-h-[520px] border border-[var(--bs-border)] bg-[var(--bs-grey-100)] p-6">
-            <div className="flex h-full min-h-[460px] items-end bg-[linear-gradient(135deg,var(--bs-grey-200),var(--bs-grey-50))] p-6">
-              <p className="bs-mono text-[10px] uppercase tracking-[0.18em] text-[var(--bs-grey-600)]">
-                Founder portrait placeholder
-              </p>
+        <h2
+          className="mt-[18px] max-w-[19ch] text-[clamp(30px,4vw,54px)] uppercase leading-[0.95] tracking-[-0.01em]"
+          style={{
+            fontFamily: "var(--font-antonio), Antonio, sans-serif",
+            fontWeight: 600,
+          }}
+        >
+          The first client was me.
+        </h2>
+
+        <div className="mt-[28px] grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="flex max-w-[60ch] flex-col gap-[16px] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
+            <p>
+              At forty my back hurt all the time and a twice-repaired knee kept
+              breaking down. The imaging showed nothing concrete. I started
+              with a trainer and kept getting hurt. A physical therapist with a
+              force plate found a thirty percent strength gap between my legs
+              that nobody had measured, and put the work in order.
+            </p>
+
+            <p>
+              Four years later I was on a surfboard at Santa Teresa with my
+              kids watching from the water. Then I tore my ACL skiing in
+              January 2026. Same system, rebuilding.
+            </p>
+
+            <p>
+              Basal Strength exists so that system does not have to be
+              assembled one person at a time. I am not a clinician. Someone
+              with a physical therapy background takes every measurement. What
+              I built is the part that turns it into a decision.
+            </p>
+
+            <div className="pt-1">
+              <Link
+                href="/about"
+                className="font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--bs-ink)] underline underline-offset-4 hover:text-[var(--bs-indigo-deep)]"
+              >
+                The whole story
+              </Link>
             </div>
           </div>
-        </div>
 
-        <div className="flex flex-col justify-center">
-          <h2 className="bs-display text-[72px] leading-[0.9] tracking-[-0.04em] text-[var(--bs-ink)] md:text-[104px]">
-            BUILT BY
-            <br />
-            THE PERSON
-            <br />
-            WHO READS
-            <br />
-            THE DATA.
-          </h2>
+          <figure className="min-w-0">
+            <figcaption className="mb-3 text-[15.5px] leading-[1.6] text-[var(--bs-ink)]">
+              <span className="mb-1 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-600)]">
+                My own legs · November 2025 to August 2026
+              </span>
+              Both legs carry less muscle than they did in November. Neither
+              produces less force. The rebuilt one lost sixteen percent six
+              weeks after surgery and came back.
+            </figcaption>
 
-          <div className="bs-editorial mt-10 max-w-[720px] space-y-6 text-[20px] leading-[1.75] text-[var(--bs-grey-800)]">
-            <p>
-              Basal Strength is led by Fayaz Jaffer, who built the assessment
-              system around one practical question: what does this body need to
-              keep doing the things this person cares about?
+            <Image
+              src="/handoff/chart-about-muscle-vs-force.svg"
+              alt="Two line charts comparing changes in muscle mass and force in each leg from November 2025 to August 2026"
+              width={820}
+              height={840}
+              className="h-auto w-full rounded-md border border-[var(--bs-grey-200)]"
+            />
+
+            <p className="mt-[10px] font-mono text-[11px] leading-[1.5] tracking-[0.06em] text-[var(--bs-grey-600)]">
+              Percent change from November 2025. Muscle: leg lean mass, DEXA,
+              four dates. Force: peak force, dynamometer, five dates. Right leg
+              not measured in August. Left is the leg with the rebuilt ACL.
             </p>
-
-            <p>
-              The work sits between performance testing, strength planning, and
-              practitioner communication. The goal is not to create more data.
-              The goal is to make the next training decision clearer.
-            </p>
-          </div>
-
-          <div className="mt-10 border-l-2 border-[var(--bs-indigo)] pl-6">
-            <p className="bs-mono text-[12px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
-              Founder-written reports · 1:1 assessment model · Austin, TX
-            </p>
-          </div>
+          </figure>
         </div>
       </div>
     </section>

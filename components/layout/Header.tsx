@@ -53,14 +53,17 @@ export function Header() {
           aria-label="Primary navigation"
         >
           <Link
-            href="/"
-            className={`hidden font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 lg:block ${
-              isActive("/")
-                ? "text-[var(--bs-indigo)]"
-                : "text-[var(--bs-grey-600)] hover:text-[var(--bs-ink)]"
-            }`}
+            href="/#why"
+            className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--bs-grey-600)] transition-colors duration-200 hover:text-[var(--bs-ink)] lg:block"
           >
-            Home
+            Why strength
+          </Link>
+
+          <Link
+            href="/#findings"
+            className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--bs-grey-600)] transition-colors duration-200 hover:text-[var(--bs-ink)] lg:block"
+          >
+            What we find
           </Link>
 
           <Link
@@ -123,15 +126,19 @@ export function Header() {
         >
           <div className="mx-auto flex max-w-[1200px] flex-col px-[18px] py-3">
             <Link
-              href="/"
+              href="/#why"
               onClick={closeMenu}
-              className={`border-b border-[var(--bs-grey-200)] py-3 font-mono text-[11px] uppercase tracking-[0.1em] ${
-                isActive("/")
-                  ? "text-[var(--bs-indigo)]"
-                  : "text-[var(--bs-grey-600)]"
-              }`}
+              className="border-b border-[var(--bs-grey-200)] py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--bs-grey-600)]"
             >
-              Home
+              Why strength
+            </Link>
+
+            <Link
+              href="/#findings"
+              onClick={closeMenu}
+              className="border-b border-[var(--bs-grey-200)] py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--bs-grey-600)]"
+            >
+              What we find
             </Link>
 
             <Link

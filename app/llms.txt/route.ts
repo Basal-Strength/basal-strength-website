@@ -2,7 +2,7 @@
 // Every fact is read from the same files the pages use, so a price or a
 // policy changed there changes here.
 
-import { faqs } from "@/components/sections/FAQ";
+import { fits } from "@/components/sections/HowItFits";
 import { methodFaqs, offeringsFaqs } from "@/lib/faqs";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/launch";
 import { bands, notes, offerings, resultsLine } from "@/lib/offerings";
@@ -52,11 +52,17 @@ function build(): string {
     `- Baseline credit: ${note("Baseline credit")}`,
     `- Who runs it: ${bands.run.lines[1].text}`,
     "",
-    "## Questions and answers",
+    "## How it fits with your doctor and your trainer",
     "",
   );
 
-  for (const faq of [...offeringsFaqs, ...methodFaqs, ...faqs]) {
+  for (const fit of fits) {
+    lines.push(`- ${fit.title} ${fit.body}`);
+  }
+
+  lines.push("", "## Questions and answers", "");
+
+  for (const faq of [...offeringsFaqs, ...methodFaqs]) {
     lines.push(`### ${faq.question}`, "", faq.answer, "");
   }
 

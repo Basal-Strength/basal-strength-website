@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Placeholder } from "@/components/ui/Placeholder";
 
 export function Hero() {
   return (
@@ -28,33 +29,33 @@ export function Hero() {
           Will my body keep up with the life I want to live?
         </h1>
 
-        <div className="mt-[30px] max-w-[690px] space-y-[16px] text-[17px] leading-[1.6] text-[var(--bs-grey-200)]">
-          <p>
-            Basal Strength measures physical capacity for adults in Austin,
-            Texas: body composition, strength and movement, with strength
-            measured in depth.
-          </p>
+        <p className="mt-[30px] max-w-[620px] text-[20px] leading-[1.55] text-[var(--bs-grey-200)]">
+          We measure how strong you are, find the limits you can&apos;t feel
+          yet, and tell you what to work on first.
+        </p>
 
-          <p>
-            We measure how strong you are and compare it with what you want your
-            body to keep doing. The answer is three things: where you stand,
-            what is in the way, and what to work on before anything else.
-          </p>
+        <div className="mt-[30px] flex flex-wrap gap-3">
+          <Link
+            href="#offerings"
+            className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
+          >
+            How to start
+          </Link>
 
-          <p>
-            Sometimes there is no gap. Then the answer is validation: you are
-            where you need to be, and what to hold to stay there.
-          </p>
-
-          <p>In the Deep Dive, we set a date and measure again.</p>
+          <Link
+            href="/method#report"
+            className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+          >
+            See a sample report
+          </Link>
         </div>
 
-        <Link
-          href="#offerings"
-          className="mt-[30px] inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
-        >
-          Book an assessment
-        </Link>
+        <div className="mt-[22px] max-w-[620px]">
+          <Placeholder
+            dark
+            owed="Photograph of the room: the force plates, the rack, a measurement being taken. No clients in frame."
+          />
+        </div>
 
         <div className="mt-[56px] border-t border-[var(--bs-grey-800)] pt-[20px]">
           <div className="flex flex-wrap gap-x-[42px] gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--bs-grey-600)]">
