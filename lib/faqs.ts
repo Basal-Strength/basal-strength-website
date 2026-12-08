@@ -43,7 +43,7 @@ export const methodFaqs: Faq[] = [
   {
     question: "Who are my results compared with?",
     answer:
-      "Each measure is placed twice: against people of your age and sex, and against people of your size. Upper body force is measured too, but there is no published group to compare it against, and the report says so.",
+      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Upper body force is measured too, but there is no published group to compare it against, and the report says so.",
   },
   {
     question: "Can I take the report to my doctor?",

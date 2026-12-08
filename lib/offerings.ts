@@ -26,14 +26,14 @@ export const offerings: Offering[] = [
     credit: "Complete on its own",
     quote: "I want to know where I stand across my body.",
     different:
-      "One visit places you across body composition, strength and movement, each compared with people your age and size.",
+      "One visit places you across body composition, strength and movement, with aerobic fitness brought in from your watch or a lab result.",
     entails: [
       { what: "An online questionnaire" },
       {
         time: "45 min",
         what: "Visit, including a DEXA scan if you do not have one from the last 45 days",
       },
-      { time: "30 min", what: "Debrief" },
+      { time: "30 min", what: "Debrief, by video" },
     ],
     get: "A one page view of where you stand across the four areas, and a 30 minute debrief.",
     aside: "If nothing here raises a question, this is where it stops.",
@@ -49,13 +49,13 @@ export const offerings: Offering[] = [
     different:
       "Goes from where you stand to why. Strength is measured directly, upper body and lower, concentrated on your goal or your injury, and you leave with a roadmap.",
     entails: [
-      { time: "30 min", what: "Intake" },
+      { time: "30 min", what: "Intake call" },
       {
         time: "20 min",
         what: "DEXA scan, if you do not have one from the last 45 days",
       },
       { time: "1 hour", what: "Strength assessment" },
-      { time: "30 min", what: "Debrief" },
+      { time: "30 min", what: "Debrief, by video" },
     ],
     get: "A short report: where you stand, the top findings, what to work on and with whom. A 30 minute debrief.",
     buttons: [
@@ -82,13 +82,13 @@ export const offerings: Offering[] = [
     different:
       "Everything in the Targeted assessment, plus your strength in motion under load, each limb read on its own, and a re-measure to see whether the work changed anything.",
     entails: [
-      { time: "30 min", what: "Intake" },
+      { time: "30 min", what: "Intake call" },
       {
         time: "20 min",
         what: "DEXA scan, if you do not have one from the last 45 days",
       },
       { time: "2 hours", what: "Strength assessment" },
-      { time: "1 hour", what: "Debrief" },
+      { time: "1 hour", what: "Debrief, by video" },
     ],
     get: "The Strength Assessment Report and Appendix as PDFs, a one hour debrief, and the re-measure.",
     aside:
@@ -146,21 +146,21 @@ export const rows: Row[] = [
     cells: {
       baseline: {
         points: [
-          "Muscle, fat and bone",
+          "Body fat, visceral fat and resting burn",
           "Region by region",
         ],
         inst: "DEXA scan",
       },
       targeted: {
         points: [
-          "Muscle, fat and bone",
+          "Body fat, visceral fat and resting burn",
           "Region by region",
         ],
         inst: "DEXA scan",
       },
       deepDive: {
         points: [
-          "Muscle, fat and bone",
+          "Body fat, visceral fat and resting burn",
           "Region by region",
         ],
         inst: "DEXA scan",
@@ -169,7 +169,7 @@ export const rows: Row[] = [
   },
   {
     key: "lean",
-    label: "Lean mass",
+    label: "Limb muscle",
     group: "Strength",
     sub: true,
     cells: {
@@ -202,8 +202,8 @@ export const rows: Row[] = [
     cells: {
       baseline: {
         points: [
-          "Grip strength",
-          "How you compare to others",
+          "Grip, ranked for your age, sex and height",
+          "Grip for your arm muscle",
         ],
         inst: "Hand dynamometer",
       },
@@ -211,6 +211,7 @@ export const rows: Row[] = [
         points: [
           "Lower body, with how you compare to others",
           "Upper body, with no published group to compare it against",
+          "Left against right, in each two-sided movement",
         ],
         inst: "VALD ForceDecks · handheld dynamometry",
       },
@@ -240,6 +241,8 @@ export const rows: Row[] = [
           "How you compare to others",
           "How you produce the jump",
           "Whether both legs contribute evenly to it",
+          "Single-leg jump and landing",
+          "A moving push-up",
         ],
         inst: "VALD ForceDecks",
       },
@@ -332,7 +335,7 @@ export const bands = {
   compared: {
     label: "How you are compared",
     tag: "In all three",
-    text: "Every measure is placed twice. Once against people of your age and sex, and once against people of your size, because a number that looks low for an adult can be ordinary for someone built like you. That is what tells you where you are ahead and where you might be behind.",
+    text: "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Range of motion and upper body force are not ranked.",
   },
   aerobic: {
     label: "Aerobic fitness",
@@ -357,10 +360,6 @@ export const bands = {
 };
 
 export const notes: { k: string; v: string }[] = [
-  {
-    k: "Reading plus",
-    v: "Where a cell reads plus, those are further measurements taken on the day and analysed, not a second look at the same numbers. The line under each reading names what it was measured with.",
-  },
   {
     k: "Roadmap",
     v: "The order of work, not a training program. Your trainer or physical therapist builds the program from it.",
