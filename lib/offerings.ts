@@ -76,7 +76,7 @@ export const offerings: Offering[] = [
     key: "deepDive",
     name: "Deep Dive Strength Assessment",
     price: "$1,500",
-    credit: "Includes everything in the Baseline",
+    credit: "Includes everything in the Targeted assessment",
     quote:
       "I want the whole picture of my strength: how it holds up when I move, what is holding me back, and whether working on it changes anything.",
     different:
@@ -341,7 +341,7 @@ export const bands = {
   aerobic: {
     label: "Aerobic fitness",
     tag: "Brought in, not measured",
-    text: "Basal Strength does not measure aerobic fitness. We take your VO2 max from what you already have, a watch estimate or a lab result, and mark it with its source wherever it is shown. If you have neither, we can point you to a lab and you pay the lab directly.",
+    text: "Basal Strength does not measure aerobic fitness. We take your VO2 max from what you already have, a watch estimate or a lab result, and mark it with its source wherever it is shown. It is ranked against people of your age and sex. If you have neither, we can point you to a lab and you pay the lab directly.",
   },
   run: {
     label: "How it is run",
