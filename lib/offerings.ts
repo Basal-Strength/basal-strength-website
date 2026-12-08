@@ -189,7 +189,8 @@ export const rows: Row[] = [
       },
       deepDive: {
         points: [
-          "The same analysis as the Targeted assessment",
+          "Everything in the Targeted assessment",
+          "Each limb's muscle compared against its force",
         ],
         inst: "DEXA scan read with the force plate results",
       },
