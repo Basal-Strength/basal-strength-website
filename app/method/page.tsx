@@ -6,7 +6,8 @@ import { PartnerEcosystem } from "@/components/sections/PartnerEcosystem";
 import { PhysicianView } from "@/components/sections/PhysicianView";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { methodFaqs } from "@/lib/faqs";
-import { samples } from "@/lib/launch";
+import { samples, samplesByOffering } from "@/lib/launch";
+import { offerings } from "@/lib/offerings";
 import { pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -110,9 +111,9 @@ export default function MethodPage() {
             </div>
 
             <p className="mt-[26px] max-w-[66ch] border-l-2 border-[var(--bs-indigo)] pl-4 text-[15px] leading-[1.6] text-[var(--bs-grey-600)]">
-              We change the protocol to fit you. If a movement is not safe for you,
-              we do not run it, and the report says which one and why. If no
-              published reference exists for someone your age and sex, we say
+              We change the protocol to fit you. If a movement is not safe for
+              you, we do not run it, and the report says which one and why. If
+              no published reference exists for someone your age and sex, we say
               the comparison was constructed, and name what it was built from.
             </p>
           </div>
@@ -159,22 +160,52 @@ export default function MethodPage() {
                   VALD, and published norms. Every source is cited.
                 </p>
 
-                <div className="flex flex-col gap-3 pt-2">
-                  {[samples.report, samples.reportTwo, samples.baseline].map((sample) =>
-                    sample.url ? (
-                      <a
-                        key={sample.label}
-                        href={sample.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[48px] w-fit items-center border border-[var(--bs-ink)] px-[20px] font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--bs-ink)] transition-colors hover:bg-[var(--bs-grey-100)]"
-                      >
-                        {sample.label}
-                      </a>
-                    ) : (
-                      <Placeholder key={sample.label} owed={sample.owed} />
-                    ),
-                  )}
+                <div className="pt-4">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-grey-600)]">
+                    Samples, by offering
+                  </span>
+
+                  <p className="mt-3 text-[15px] leading-[1.55] text-[var(--bs-grey-800)]">
+                    Each sample sits under the offering it shows. The Baseline
+                    and Targeted samples are the same man, so you can see what
+                    the Targeted assessment adds.
+                  </p>
+
+                  {offerings.map((offering) => (
+                    <div
+                      key={offering.key}
+                      className="mt-6 border-t border-[var(--bs-grey-200)] pt-5"
+                    >
+                      <h3 className="text-[16px] font-semibold leading-[1.3] text-[var(--bs-ink)]">
+                        {offering.name}
+                        <span className="font-normal text-[var(--bs-grey-600)]">
+                          {" "}
+                          · {offering.price}
+                        </span>
+                      </h3>
+
+                      <div className="mt-3 flex flex-col gap-3">
+                        {samplesByOffering[offering.key].map((sample) =>
+                          sample.url ? (
+                            <a
+                              key={sample.url}
+                              href={sample.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[48px] w-fit flex-wrap items-center gap-x-3 border border-[var(--bs-ink)] px-[20px] py-2 font-mono text-[12px] uppercase tracking-[0.1em] text-[var(--bs-ink)] transition-colors hover:bg-[var(--bs-grey-100)]"
+                            >
+                              {sample.label}
+                              <span className="text-[var(--bs-grey-600)]">
+                                {sample.pages}
+                              </span>
+                            </a>
+                          ) : (
+                            <Placeholder key={sample.owed} owed={sample.owed} />
+                          ),
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -187,7 +218,7 @@ export default function MethodPage() {
                 >
                   <Image
                     src="/samples/sample-where-you-stand-robert.png"
-                    alt="Page two of the sample report, Where you stand: each part of strength with its rating, its percentile, the left and right difference and the finding it belongs to"
+                    alt="Page two of a sample Deep Dive report, Where you stand: each part of strength with its rating, its percentile, the left and right difference and the finding it belongs to"
                     width={1420}
                     height={1945}
                     className="h-auto w-full"
@@ -195,8 +226,9 @@ export default function MethodPage() {
                 </a>
 
                 <figcaption className="mt-[10px] font-mono text-[11px] leading-[1.5] tracking-[0.06em] text-[var(--bs-grey-600)]">
-                  Page 2 of 7 in the sample report: Where you stand. One real
-                  client, de-identified. Select it to open the whole report.
+                  Page 2 of 7 in a sample Deep Dive report: Where you stand. One
+                  real client, de-identified. Select it to open the whole
+                  report.
                 </figcaption>
               </figure>
             </div>
@@ -264,8 +296,8 @@ export default function MethodPage() {
                 <p className="text-[14.5px] leading-[1.6] text-[var(--bs-grey-600)]">
                   I ask about your training and your injuries, what worries you,
                   and what you would like to still be doing in twenty years. I
-                  ask during the session, not on a form. Without it, the
-                  numbers have nothing to be measured against.
+                  ask during the session, not on a form. Without it, the numbers
+                  have nothing to be measured against.
                 </p>
 
                 <p className="text-[14.5px] leading-[1.6] text-[var(--bs-grey-600)]">
@@ -302,8 +334,8 @@ export default function MethodPage() {
                 </span>
 
                 <p className="text-[14.5px] leading-[1.6] text-[var(--bs-grey-600)]">
-                  Before anything is loaded, he decides what is safe to measure and
-                  scales each movement to your ability. Then he runs the
+                  Before anything is loaded, he decides what is safe to measure
+                  and scales each movement to your ability. Then he runs the
                   measurements with you: the joint angles, the grip trials, the
                   positions on the plate.
                 </p>

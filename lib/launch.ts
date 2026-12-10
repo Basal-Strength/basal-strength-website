@@ -87,23 +87,53 @@ export const testimonials: Testimonial[] = [];
 export const BASELINE_WHERE =
   "The Baseline Assessment is run at the Body Lab in PURE Yoga, in downtown Austin.";
 
-// Samples shown on the Method page. null until the file is on the site.
+// Samples, each filed under the offering it shows. null until the file is on
+// the site. The Baseline and Targeted samples are the same person, so the
+// only thing that changes from one to the other is the offering.
+export type Sample = {
+  label: string;
+  pages: string;
+  url: string | null;
+  owed: string;
+};
+
 export const samples = {
-  report: {
-    label: "Sample report: a man in his late forties",
-    url: "/samples/sample-strength-assessment-robert.pdf" as string | null,
-    owed: "The first de-identified sample report.",
-  },
-  reportTwo: {
-    label: "Sample report: a woman in her early forties",
-    url: "/samples/sample-strength-assessment-rania.pdf" as string | null,
-    owed: "The second de-identified sample report.",
-  },
   baseline: {
-    label: "Sample Baseline: a man in his early forties",
+    label: "Baseline sample: a man in his early forties",
+    pages: "1 page",
     url: "/samples/sample-physical-capacity-baseline.pdf" as string | null,
     // The same page as a picture, 1632 by 2112.
     image: "/samples/sample-physical-capacity-baseline.png",
     owed: "Sample Baseline page.",
   },
+  targeted: {
+    label: "Targeted sample: the same man",
+    pages: "5 pages",
+    url: "/samples/sample-targeted-strength-assessment.pdf" as string | null,
+    owed: "Sample Targeted report.",
+  },
+  report: {
+    label: "Deep Dive sample: a man in his late forties",
+    pages: "7 pages",
+    url: "/samples/sample-strength-assessment-robert.pdf" as string | null,
+    owed: "The first de-identified sample report.",
+  },
+  reportTwo: {
+    label: "Deep Dive sample: a woman in her early forties",
+    pages: "7 pages",
+    url: "/samples/sample-strength-assessment-rania.pdf" as string | null,
+    owed: "The second de-identified sample report.",
+  },
+};
+
+// Which samples sit under which offering. The two seven-page reports are
+// Deep Dive reports: both carry force under load, a staged roadmap and the
+// re-measure, which only the Deep Dive includes.
+export const samplesByOffering: Record<
+  "baseline" | "targeted" | "deepDive",
+  Sample[]
+> = {
+  baseline: [samples.baseline],
+  targeted: [samples.targeted],
+  deepDive: [samples.report, samples.reportTwo],
 };
