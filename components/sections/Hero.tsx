@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { offerings } from "@/lib/offerings";
+
+// Read from the offerings, so the button cannot disagree with the cards.
+const baselinePrice =
+  offerings.find((offering) => offering.key === "baseline")?.price ?? "";
 
 export function Hero() {
   return (
@@ -40,6 +45,13 @@ export function Hero() {
             className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
           >
             How to start
+          </Link>
+
+          <Link
+            href="/baseline"
+            className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+          >
+            Start with the Baseline · {baselinePrice}
           </Link>
 
           <Link

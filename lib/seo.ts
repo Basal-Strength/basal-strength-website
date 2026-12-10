@@ -32,6 +32,7 @@ const SOCIAL_IMAGE = {
 export const PAGES = {
   home: "/",
   offerings: "/offerings",
+  baseline: "/baseline",
   method: "/method",
   about: "/about",
   physicianView: "/stories/why-strength-belongs-in-the-doctors-office",

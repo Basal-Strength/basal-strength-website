@@ -2,7 +2,8 @@
 // credit rule are read from lib/offerings.ts, so an answer cannot disagree
 // with the cards above it.
 
-import { notes, offerings } from "@/lib/offerings";
+import { BASELINE_WHERE } from "@/lib/launch";
+import { bands, notes, offerings } from "@/lib/offerings";
 
 export type Faq = { question: string; answer: string };
 
@@ -25,7 +26,7 @@ export const offeringsFaqs: Faq[] = [
     question:
       "Are the scan and the strength measurements done in one appointment?",
     answer:
-      "In the Baseline, yes: the scan is part of the 45 minute visit. In the two assessments the scan is a separate 20 minute step, and you can skip it if you have a scan from the last 45 days.",
+      "In the Baseline, yes: the scan is part of the 45 minute visit. In the two strength assessments the scan is a separate 20 minute step, and you can skip it if you have a scan from the last 45 days.",
   },
   {
     question: "Can I repeat the measurements later to see what changed?",
@@ -33,9 +34,9 @@ export const offeringsFaqs: Faq[] = [
       "The Deep Dive includes one re-measure, 12 to 16 weeks later, on the findings you worked on. We only call something a change when it clears that measure's margin of error.",
   },
   {
-    question: "When can I book a session?",
+    question: "When can I book?",
     answer:
-      "Sessions are by appointment on weekdays, with select evening and weekend times.",
+      "Visits and sessions are by appointment on weekdays, with select evening and weekend times.",
   },
 ];
 
@@ -53,7 +54,7 @@ export const methodFaqs: Faq[] = [
   {
     question: "Who runs the session, and with what equipment?",
     answer:
-      "In the two assessments, someone with a physical therapy background runs the measurements with you. We use VALD force plates, a handheld dynamometer, a goniometer and a DEXA scan, and in the Deep Dive a sensor that reads bar speed.",
+      "In the two strength assessments, someone with a physical therapy background runs the measurements with you. We use VALD force plates, a handheld dynamometer, a goniometer and a DEXA scan, and in the Deep Dive a sensor that reads bar speed.",
   },
   {
     question: "Do I need to have trained before?",
@@ -74,5 +75,42 @@ export const methodFaqs: Faq[] = [
     question: "What if a movement is not safe for me?",
     answer:
       "We do not run it. Someone with a physical therapy background is in the room for the whole session, every movement is scaled to your ability, and the report names anything we skipped and why.",
+  },
+];
+
+// The Baseline's own page. Each answer restates what the offerings data and
+// the answers above already say, for the Baseline alone.
+export const baselineFaqs: Faq[] = [
+  {
+    question: "Where does the visit happen?",
+    answer: BASELINE_WHERE,
+  },
+  {
+    question: "Do I need to bring my own scan?",
+    answer:
+      "No. A DEXA scan is part of the 45 minute visit. If you already have one from the last 45 days, we use yours.",
+  },
+  {
+    question: "What if I do not have a watch or a lab result?",
+    answer: bands.aerobic.text,
+  },
+  {
+    question: "Do I need to have trained before?",
+    answer:
+      "No. You squeeze a hand dynamometer with each hand, we capture your shoulders and hips on video as they move through their range, and you lie still for the scan. None of it needs a maximal attempt.",
+  },
+  {
+    question: "Who are my results compared with?",
+    answer:
+      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Range of motion is not ranked.",
+  },
+  {
+    question: "When do I get my results?",
+    answer:
+      "Within 5 business days of your visit. We then walk you through them together in a 30 minute debrief by video.",
+  },
+  {
+    question: `Does the ${baseline.price} count toward a strength assessment?`,
+    answer: baselineCredit,
   },
 ];

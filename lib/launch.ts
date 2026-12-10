@@ -82,6 +82,11 @@ export type Testimonial = {
 };
 export const testimonials: Testimonial[] = [];
 
+// Where the Baseline runs. Fayaz's wording, 2026-12-09. Written once, so the
+// Baseline page and its questions say the same thing.
+export const BASELINE_WHERE =
+  "The Baseline Assessment is run at the Body Lab in PURE Yoga, in downtown Austin.";
+
 // Samples shown on the Method page. null until the file is on the site.
 export const samples = {
   report: {
@@ -95,8 +100,10 @@ export const samples = {
     owed: "The second de-identified sample report.",
   },
   baseline: {
-    label: "Sample Baseline page",
-    url: null as string | null,
-    owed: "Sample Baseline page. Due December 16.",
+    label: "Sample Baseline: a man in his early forties",
+    url: "/samples/sample-physical-capacity-baseline.pdf" as string | null,
+    // The same page as a picture, 1632 by 2112.
+    image: "/samples/sample-physical-capacity-baseline.png",
+    owed: "Sample Baseline page.",
   },
 };

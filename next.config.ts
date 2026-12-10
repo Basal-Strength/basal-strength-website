@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 import { partnerSources, SOURCE_PARAM } from "./lib/launch";
 
 const nextConfig: NextConfig = {
-  // One landing link per partner: /koda lands on the home page's offerings
-  // with the tag ?src=koda, which the booking links carry forward.
+  // One landing link per partner: /koda lands on the Baseline page with the
+  // tag ?src=koda, which the booking links carry forward.
   async redirects() {
     const partners = partnerSources.map((source) => ({
       source: `/${source}`,
-      destination: `/?${SOURCE_PARAM}=${source}#offerings`,
+      destination: `/baseline?${SOURCE_PARAM}=${source}`,
       permanent: false,
     }));
 

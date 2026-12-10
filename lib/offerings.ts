@@ -1,7 +1,7 @@
 // The three offerings, written once. The home page cards and the coverage
 // grid on /offerings both read from here, so they cannot disagree.
 
-import type { BookingLinkKey } from "@/lib/launch";
+import { BASELINE_WHERE, type BookingLinkKey } from "@/lib/launch";
 
 export type OfferingKey = "baseline" | "targeted" | "deepDive";
 
@@ -15,7 +15,12 @@ export type Offering = {
   entails: { time?: string; what: string }[];
   get: string;
   aside?: string;
-  buttons: { label: string; note?: string; link: BookingLinkKey; primary?: boolean }[];
+  buttons: {
+    label: string;
+    note?: string;
+    link: BookingLinkKey;
+    primary?: boolean;
+  }[];
 };
 
 export const offerings: Offering[] = [
@@ -35,7 +40,7 @@ export const offerings: Offering[] = [
       },
       { time: "30 min", what: "Debrief, by video" },
     ],
-    get: "A one page view of where you stand across the four areas, and a 30 minute debrief.",
+    get: "A one page view of where you stand across the four areas, where to focus, and a 30 minute debrief.",
     aside: "If nothing here raises a question, this is where it stops.",
     buttons: [{ label: "Book now", link: "baselineBook", primary: true }],
   },
@@ -110,13 +115,13 @@ export const offerings: Offering[] = [
 ];
 
 export const frame =
-  "Each of these stands on its own, so pick the one that answers your question rather than working up through them. The Baseline places you across all four areas of physical capacity: body composition, aerobic fitness, strength and movement. Aerobic fitness is brought in from your watch or a lab result. We do not measure it. The two assessments read deeper into your strength, and going deeper is for a question the Baseline leaves open.";
+  "Each of these stands on its own, so pick the one that answers your question rather than working up through them. The Baseline places you across all four areas of physical capacity: body composition, aerobic fitness, strength and movement. Aerobic fitness is brought in from your watch or a lab result. We do not measure it. The two strength assessments read deeper into your strength, and going deeper is for a question the Baseline leaves open.";
 
 export const notSureYet =
-  "Not sure yet? Start with the Baseline, what you pay for it counts toward either assessment if you book within 30 days of your debrief.";
+  "Not sure yet? Start with the Baseline, what you pay for it counts toward either strength assessment if you book within 30 days of your debrief.";
 
 export const resultsLine =
-  "Results reach you within 5 business days of your session, for all three.";
+  "Results reach you within 5 business days, for all three.";
 
 // The coverage grid. One row per reading, one cell per offering.
 // `none` marks a reading that is not taken, and carries `text`. A reading that
@@ -145,24 +150,15 @@ export const rows: Row[] = [
     label: "Body composition",
     cells: {
       baseline: {
-        points: [
-          "Body fat, visceral fat and resting burn",
-          "Region by region",
-        ],
+        points: ["Body fat, visceral fat and resting burn", "Region by region"],
         inst: "DEXA scan",
       },
       targeted: {
-        points: [
-          "Body fat, visceral fat and resting burn",
-          "Region by region",
-        ],
+        points: ["Body fat, visceral fat and resting burn", "Region by region"],
         inst: "DEXA scan",
       },
       deepDive: {
-        points: [
-          "Body fat, visceral fat and resting burn",
-          "Region by region",
-        ],
+        points: ["Body fat, visceral fat and resting burn", "Region by region"],
         inst: "DEXA scan",
       },
     },
@@ -174,10 +170,7 @@ export const rows: Row[] = [
     sub: true,
     cells: {
       baseline: {
-        points: [
-          "From the scan",
-          "How you compare to others",
-        ],
+        points: ["From the scan", "How you compare to others"],
         inst: "DEXA scan",
       },
       targeted: {
@@ -232,9 +225,7 @@ export const rows: Row[] = [
     cells: {
       baseline: NOT_MEASURED,
       targeted: {
-        points: [
-          "How you compare to others",
-        ],
+        points: ["How you compare to others"],
         inst: "VALD ForceDecks",
       },
       deepDive: {
@@ -272,9 +263,7 @@ export const rows: Row[] = [
     label: "Movement",
     cells: {
       baseline: {
-        points: [
-          "Shoulders and hips",
-        ],
+        points: ["Shoulders and hips"],
         inst: "Range of motion captured on video",
       },
       targeted: {
@@ -299,13 +288,11 @@ export const rows: Row[] = [
     key: "roadmap",
     label: "Roadmap",
     cells: {
-      baseline: NOT_INCLUDED,
+      baseline: {
+        points: ["Where to focus", "A suggested next 90 days"],
+      },
       targeted: {
-        points: [
-          "What to work on first",
-          "In what order",
-          "Who to do it with",
-        ],
+        points: ["What to work on first", "In what order", "Who to do it with"],
       },
       deepDive: {
         points: [
@@ -363,7 +350,7 @@ export const bands = {
 export const notes: { k: string; v: string }[] = [
   {
     k: "Roadmap",
-    v: "The order of work, not a training program. Your trainer or physical therapist builds the program from it.",
+    v: "The order of work, not a training program. Your trainer or physical therapist builds the program from it. The Baseline names where to focus and suggests a next 90 days. It does not put the work in order or say who to do it with.",
   },
   {
     k: "Re-measure",
@@ -371,14 +358,18 @@ export const notes: { k: string; v: string }[] = [
   },
   {
     k: "The scan",
-    v: "A DEXA scan is part of all three, unless you already have one from the last 45 days, in which case we use yours. In the Baseline it sits inside the 45 minute visit. In the two assessments it is a 20 minute step of its own.",
+    v: "A DEXA scan is part of all three, unless you already have one from the last 45 days, in which case we use yours. In the Baseline it sits inside the 45 minute visit. In the two strength assessments it is a 20 minute step of its own.",
   },
   {
     k: "Baseline credit",
-    v: "What you pay for the Baseline counts toward either assessment, if you book it within 30 days of your Baseline debrief.",
+    v: "What you pay for the Baseline counts toward either strength assessment, if you book it within 30 days of your Baseline debrief.",
+  },
+  {
+    k: "Where",
+    v: BASELINE_WHERE,
   },
   {
     k: "Results",
-    v: "Within 5 business days of your session, for all three.",
+    v: "Within 5 business days, for all three.",
   },
 ];

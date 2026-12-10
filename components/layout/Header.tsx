@@ -78,6 +78,17 @@ export function Header() {
           </Link>
 
           <Link
+            href="/baseline"
+            className={`hidden font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 lg:block ${
+              isActive("/baseline")
+                ? "text-[var(--bs-indigo)]"
+                : "text-[var(--bs-grey-600)] hover:text-[var(--bs-ink)]"
+            }`}
+          >
+            Baseline
+          </Link>
+
+          <Link
             href="/offerings"
             className={`hidden font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-200 lg:block ${
               isActive("/offerings")
@@ -151,6 +162,18 @@ export function Header() {
               }`}
             >
               Method &amp; people
+            </Link>
+
+            <Link
+              href="/baseline"
+              onClick={closeMenu}
+              className={`border-b border-[var(--bs-grey-200)] py-3 font-mono text-[11px] uppercase tracking-[0.1em] ${
+                isActive("/baseline")
+                  ? "text-[var(--bs-indigo)]"
+                  : "text-[var(--bs-grey-600)]"
+              }`}
+            >
+              Baseline
             </Link>
 
             <Link
