@@ -93,9 +93,9 @@ export const offerings: Offering[] = [
         what: "DEXA scan, if you do not have one from the last 45 days",
       },
       { time: "2 hours", what: "Strength assessment" },
-      { time: "1 hour", what: "Debrief, by video" },
+      { time: "45 min", what: "Debrief, by video" },
     ],
-    get: "The Strength Assessment Report and Appendix as PDFs, a one hour debrief, and the re-measure.",
+    get: "The Strength Assessment Report and Appendix as PDFs, a 45 minute debrief, and the re-measure.",
     aside:
       "Lifting under load takes a level of training behind you. We confirm you qualify before booking.",
     buttons: [
