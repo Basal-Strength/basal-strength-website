@@ -43,9 +43,11 @@ export const bookingLinks = {
       string | null,
     owed: "Link to give a Baseline as a gift.",
   },
-  // Assessments: a free 15-minute call.
+  // Assessments: a free 15-minute call. The "15 Minute Free Consult"
+  // appointment schedule in Google Calendar.
   questionsCall: {
-    url: null,
+    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1q1tYg0RDj-DXpDRsbIdAZjHni1k7g6o51V_vQi5x0hukKE3u7AM9wubUttMiWuwbPOqnGJokd" as
+      string | null,
     owed: "Calendar link for the free 15-minute call.",
   },
   // Assessments: the intake call. The client pays on the call.
