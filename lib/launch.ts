@@ -31,10 +31,17 @@ export type BookingLink = {
 };
 
 export const bookingLinks = {
-  // Baseline: self-serve. Sign, intake, pay, pick a visit.
+  // Baseline: self-serve, on the Calendly page shared with PURE Yoga
+  // (Fayaz, 2026-12-14). The same link PURE's own page books through.
   baselineBook: {
-    url: null,
+    url: "https://calendly.com/basalstrength-pureyogatexas" as string | null,
     owed: "Baseline booking form (sign, intake, pay, pick a visit). Due December 16.",
+  },
+  // Baseline, bought for someone else. Calendly's payment page.
+  baselineGift: {
+    url: "https://calendly.com/basalstrength-pureyogatexas/payments/7d617958-97d3-4929-abf2-8a7f4cc5645e" as
+      string | null,
+    owed: "Link to give a Baseline as a gift.",
   },
   // Assessments: a free 15-minute call.
   questionsCall: {
@@ -42,8 +49,9 @@ export const bookingLinks = {
     owed: "Calendar link for the free 15-minute call.",
   },
   // Assessments: the intake call. The client pays on the call.
+  // The "Client Intake" appointment schedule in Google Calendar, 30 minutes.
   intakeCall: {
-    url: null,
+    url: "https://calendar.app.google/Nki88weXJsg5bY8u6" as string | null,
     owed: "Calendar link for the intake call.",
   },
 } satisfies Record<string, BookingLink>;

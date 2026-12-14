@@ -38,12 +38,22 @@ function currentTag(param: TagParam): string | null {
   }
 }
 
+// Calendly records only its own tag names on a booking, so a Calendly link
+// carries the partner as utm_source and the channel as utm_medium as well.
+const CALENDLY_NAME: Record<TagParam, string> = {
+  src: "utm_source",
+  via: "utm_medium",
+};
+
 function withTags(url: string) {
   try {
     const next = new URL(url);
+    const calendly = /(^|\.)calendly\.com$/.test(next.hostname);
     for (const param of TAG_PARAMS) {
       const tag = currentTag(param);
-      if (tag) next.searchParams.set(param, tag);
+      if (!tag) continue;
+      next.searchParams.set(param, tag);
+      if (calendly) next.searchParams.set(CALENDLY_NAME[param], tag);
     }
     return next.toString();
   } catch {

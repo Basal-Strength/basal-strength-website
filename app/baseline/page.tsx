@@ -133,19 +133,35 @@ const credit = notes.find((note) => note.k === "Baseline credit")?.v ?? "";
 
 function BookNow({ dark = false }: { dark?: boolean }) {
   const link = bookingLinks.baselineBook;
+  const gift = bookingLinks.baselineGift;
 
   return (
     <div className="flex flex-col items-start gap-3">
-      <BookLink
-        href={link.url ?? INQUIRY_FORM}
-        className={`inline-flex min-h-[54px] items-center justify-center px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] transition-opacity hover:opacity-90 ${
-          dark
-            ? "bg-[var(--bs-indigo)] text-[var(--bs-ink)]"
-            : "bg-[var(--bs-ink)] text-white"
-        }`}
-      >
-        Book now
-      </BookLink>
+      <div className="flex flex-wrap gap-3">
+        <BookLink
+          href={link.url ?? INQUIRY_FORM}
+          className={`inline-flex min-h-[54px] items-center justify-center px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] transition-opacity hover:opacity-90 ${
+            dark
+              ? "bg-[var(--bs-indigo)] text-[var(--bs-ink)]"
+              : "bg-[var(--bs-ink)] text-white"
+          }`}
+        >
+          Book now
+        </BookLink>
+
+        {gift.url && (
+          <BookLink
+            href={gift.url}
+            className={`inline-flex min-h-[54px] items-center justify-center border px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] transition-opacity hover:opacity-80 ${
+              dark
+                ? "border-[var(--bs-grey-600)] text-white"
+                : "border-[var(--bs-ink)] text-[var(--bs-ink)]"
+            }`}
+          >
+            Give a Baseline
+          </BookLink>
+        )}
+      </div>
 
       {!link.url && <Placeholder dark={dark} owed={link.owed} />}
     </div>
@@ -430,8 +446,8 @@ export default function BaselinePage() {
 
             <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.6] text-[var(--bs-grey-400)]">
               {baseline.price}. One 45 minute visit and a 30 minute debrief by
-              video. {where} Visits are by appointment on weekdays, with
-              select evening and weekend times.
+              video. {where} Visits are by appointment on weekdays, with select
+              evening and weekend times.
             </p>
 
             <a

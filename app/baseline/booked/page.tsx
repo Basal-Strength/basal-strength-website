@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
+import { BookLink } from "@/components/ui/BookLink";
 import { Placeholder } from "@/components/ui/Placeholder";
 import {
+  bookingLinks,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
@@ -209,10 +211,15 @@ export default function BookedPage() {
                 >
                   About the Baseline
                 </Link>
-              </div>
 
-              <div className="mt-4">
-                <Placeholder owed="A 'Give a Baseline' button, once the gift page exists (tracker: gift rows)." />
+                {bookingLinks.baselineGift.url && (
+                  <BookLink
+                    href={bookingLinks.baselineGift.url}
+                    className="inline-flex min-h-[48px] items-center bg-[var(--bs-ink)] px-[18px] font-mono text-[11.5px] uppercase tracking-[0.1em] text-white transition-opacity hover:opacity-90"
+                  >
+                    Give a Baseline
+                  </BookLink>
+                )}
               </div>
 
               <p className="mt-8 max-w-[52ch] text-[14.5px] leading-[1.6] text-[var(--bs-grey-600)]">
