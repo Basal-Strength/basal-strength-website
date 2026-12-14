@@ -19,18 +19,6 @@ const cases: {
   next: string;
 }[] = [
   {
-    figure: "knees",
-    title: "Even strength in each leg, and knees that move inward under effort",
-    situation:
-      "Forty-seven. He walks twice a day and gets to the gym every couple of weeks. At seventy he wants to be hiking with his grandchildren and strong enough to lift a person if he had to.",
-    found:
-      "Standing up from a box on one leg, his legs were within three percent of each other: 190 pounds of force on the left, 185 on the right. On both sides his knees moved inward as he did it, and again around the jump and on the hop landings. The plates do not record where a knee points, so this came from the person watching every rep.",
-    why:
-      "Stairs, hills and a lift overhead all ask a joint to hold its line under his weight. A joint that drifts out of line with no weight on tends to drift further once weight is added.",
-    next:
-      "The report set hip and glute strengthening to start now, with one-leg practice at home.",
-  },
-  {
     figure: "push",
     title: "One arm at a time, his left pushes 14 percent less than his right",
     situation:
@@ -64,6 +52,18 @@ const cases: {
       "Every jump he trains gives the right more of the work, so the left trains less. Jumping and sprinting ask both legs to do their share.",
     next:
       "The report put one-leg jumps and one-leg strength work first, so the left does its share.",
+  },
+  {
+    figure: "knees",
+    title: "Even strength in each leg, and knees that move inward under effort",
+    situation:
+      "Forty-seven. He walks twice a day and gets to the gym every couple of weeks. At seventy he wants to be hiking with his grandchildren and strong enough to lift a person if he had to.",
+    found:
+      "Standing up from a box on one leg, his legs were within three percent of each other: 190 pounds of force on the left, 185 on the right. On both sides his knees moved inward as he did it, and again around the jump and on the hop landings. The plates do not record where a knee points, so this came from the person watching every rep.",
+    why:
+      "Stairs, hills and a lift overhead all ask a joint to hold its line under his weight. A joint that drifts out of line with no weight on tends to drift further once weight is added.",
+    next:
+      "The report set hip and glute strengthening to start now, with one-leg practice at home.",
   },
 ];
 
