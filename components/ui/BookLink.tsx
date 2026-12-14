@@ -1,40 +1,59 @@
 "use client";
 
 import { useEffect } from "react";
-import { SOURCE_PARAM } from "@/lib/launch";
+import { TAG_PARAMS, TAG_PATTERN } from "@/lib/launch";
 
-const STORAGE_KEY = "bs-source";
+type TagParam = (typeof TAG_PARAMS)[number];
 
-// Reads the partner tag from the address (?src=koda), keeps it for the
-// visit, and removes nothing. Rendered once, in the root layout.
+const storageKey = (param: TagParam) => `bs-tag-${param}`;
+
+// Reads the partner and channel tags from the address (?src=koda&via=ig),
+// keeps them for the visit, and removes nothing. Rendered once, in the root
+// layout.
 export function SourceCapture() {
   useEffect(() => {
     try {
-      const tag = new URLSearchParams(window.location.search).get(SOURCE_PARAM);
-      if (tag && /^[a-z0-9-]{1,40}$/.test(tag)) {
-        window.sessionStorage.setItem(STORAGE_KEY, tag);
+      const query = new URLSearchParams(window.location.search);
+      for (const param of TAG_PARAMS) {
+        const tag = query.get(param);
+        if (tag && TAG_PATTERN.test(tag)) {
+          window.sessionStorage.setItem(storageKey(param), tag);
+        }
       }
     } catch {
-      // Storage can be unavailable. The link still works without the tag.
+      // Storage can be unavailable. The link still works without the tags.
     }
   }, []);
 
   return null;
 }
 
-function withSource(url: string, tag: string | null) {
-  if (!tag) return url;
+function currentTag(param: TagParam): string | null {
+  try {
+    const fromAddress = new URLSearchParams(window.location.search).get(param);
+    if (fromAddress && TAG_PATTERN.test(fromAddress)) return fromAddress;
+    return window.sessionStorage.getItem(storageKey(param));
+  } catch {
+    return null;
+  }
+}
+
+function withTags(url: string) {
   try {
     const next = new URL(url);
-    next.searchParams.set(SOURCE_PARAM, tag);
+    for (const param of TAG_PARAMS) {
+      const tag = currentTag(param);
+      if (tag) next.searchParams.set(param, tag);
+    }
     return next.toString();
   } catch {
     return url;
   }
 }
 
-// An outbound booking link that carries the partner tag with it. The tag is
-// added when the link is used, so the page renders the same for everyone.
+// An outbound booking link that carries the partner and channel tags with
+// it. The tags are added when the link is used, so the page renders the same
+// for everyone.
 export function BookLink({
   href,
   className,
@@ -44,18 +63,8 @@ export function BookLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  const addSource = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    let tag: string | null = null;
-
-    try {
-      tag =
-        new URLSearchParams(window.location.search).get(SOURCE_PARAM) ||
-        window.sessionStorage.getItem(STORAGE_KEY);
-    } catch {
-      tag = null;
-    }
-
-    event.currentTarget.href = withSource(href, tag);
+  const addTags = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.currentTarget.href = withTags(href);
   };
 
   return (
@@ -64,8 +73,8 @@ export function BookLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={addSource}
-      onAuxClick={addSource}
+      onClick={addTags}
+      onAuxClick={addTags}
     >
       {children}
     </a>

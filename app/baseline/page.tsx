@@ -7,6 +7,8 @@ import { BookLink } from "@/components/ui/BookLink";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { baselineFaqs } from "@/lib/faqs";
 import {
+  BASELINE_CITIES,
+  BASELINE_DALLAS_FROM,
   BASELINE_WHERE,
   bookingLinks,
   CONTACT_EMAIL,
@@ -27,7 +29,7 @@ const baseline = offerings.find((offering) => offering.key === "baseline")!;
 
 export const metadata = pageMeta({
   title: `${baseline.name} · Basal Strength`,
-  description: `One 45 minute visit in Austin, Texas places you across body composition, aerobic fitness, strength and movement. ${baseline.price}, with a DEXA scan and a 30 minute debrief.`,
+  description: `One 45 minute visit in Austin, and in Dallas from ${BASELINE_DALLAS_FROM}, places you across body composition, aerobic fitness, strength and movement. ${baseline.price}, with a DEXA scan and a 30 minute debrief.`,
   path: PAGES.baseline,
 });
 
@@ -167,7 +169,7 @@ export default function BaselinePage() {
           >
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-indigo)]">
-                {baseline.name} · Austin, Texas
+                {baseline.name} · {BASELINE_CITIES}
               </div>
 
               <h1
@@ -415,7 +417,7 @@ export default function BaselinePage() {
         >
           <div className="mx-auto max-w-[1200px] px-8 py-[86px] max-sm:px-[18px]">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-indigo)]">
-              {baseline.name} · Austin, Texas
+              {baseline.name} · {BASELINE_CITIES}
             </span>
 
             <h2

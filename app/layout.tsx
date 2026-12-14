@@ -4,6 +4,7 @@ import "./globals.css";
 import "../styles/offerings.css";
 import { ReviewBanner } from "@/components/layout/ReviewBanner";
 import { SourceCapture } from "@/components/ui/BookLink";
+import { VisitCounter } from "@/components/ui/VisitCounter";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
   businessSchema,
@@ -71,6 +72,8 @@ export default function RootLayout({
       >
         <JsonLd data={businessSchema()} />
         <SourceCapture />
+        {/* Visit counts by page, partner (src) and channel (via). See VisitCounter. */}
+        <VisitCounter />
         <ReviewBanner />
         {children}
       </body>

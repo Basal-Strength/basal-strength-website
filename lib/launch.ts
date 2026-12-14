@@ -57,13 +57,30 @@ export const partnerSources = [
   "pure-yoga",
   "bodytime",
   "koda",
-  "dr-garrett",
+  "directmdaustin",
   "athletes-edge",
 ] as const;
 
 // The query parameter the tag is carried in, on this site and on the
 // booking links.
 export const SOURCE_PARAM = "src";
+
+// The channel that brought the visitor, beside the partner tag:
+// /koda?via=ig lands on /baseline?src=koda&via=ig. Kept for the visit and
+// carried into the booking links the same way as src. Any value matching
+// TAG_PATTERN is accepted; these are the ones in use.
+export const CHANNEL_PARAM = "via";
+export const knownChannels = ["ig", "brochure", "email", "flyer"] as const;
+
+// Every tag the site keeps for the visit and passes to the booking links.
+export const TAG_PARAMS = [SOURCE_PARAM, CHANNEL_PARAM] as const;
+export const TAG_PATTERN = /^[a-z0-9-]{1,40}$/;
+
+// Visits are counted with Vercel Web Analytics (components/ui/VisitCounter,
+// rendered in app/layout.tsx): page views only, cookieless, so no consent
+// banner. A visit that lands with tags is recorded under a path naming them,
+// /baseline/src-koda/via-ig, so the dashboard's Pages panel shows visits per
+// partner and channel. Analytics must be switched on for the Vercel project.
 
 // Testimonials: only from real clients who have agreed. Never written.
 // Signed with the full name where the client agrees to it, otherwise the
@@ -84,8 +101,13 @@ export const testimonials: Testimonial[] = [];
 
 // Where the Baseline runs. Fayaz's wording, 2026-12-09. Written once, so the
 // Baseline page and its questions say the same thing.
-export const BASELINE_WHERE =
-  "The Baseline Assessment is run at the Body Lab in PURE Yoga, in downtown Austin.";
+// Dallas opens on January 21, 2027 (Fayaz, 2026-12-12). Once that day has
+// passed, drop the date from BASELINE_WHERE and BASELINE_CITIES.
+export const BASELINE_DALLAS_FROM = "January 21";
+export const BASELINE_WHERE = `The Baseline Assessment is run at the Body Lab in PURE Yoga, in downtown Austin. From ${BASELINE_DALLAS_FROM}, it is also available at PURE Yoga in Dallas.`;
+
+// The short form, for the line above a heading.
+export const BASELINE_CITIES = `Austin · Dallas from ${BASELINE_DALLAS_FROM}`;
 
 // Samples, each filed under the offering it shows. null until the file is on
 // the site. The Baseline and Targeted samples are the same person, so the
