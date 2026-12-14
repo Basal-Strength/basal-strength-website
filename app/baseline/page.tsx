@@ -15,6 +15,7 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
   INQUIRY_FORM,
+  PURE_BODY_LAB_URL,
   REVIEW,
   samples,
 } from "@/lib/launch";
@@ -432,6 +433,15 @@ export default function BaselinePage() {
               video. {where} Visits are by appointment on weekdays, with
               select evening and weekend times.
             </p>
+
+            <a
+              href={PURE_BODY_LAB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block font-mono text-[11.5px] uppercase tracking-[0.1em] text-white underline-offset-4 hover:underline"
+            >
+              See the Body Lab at PURE Yoga
+            </a>
 
             <div className="mt-[30px]">
               <BookNow dark />

@@ -2,7 +2,11 @@
 // credit rule are read from lib/offerings.ts, so an answer cannot disagree
 // with the cards above it.
 
-import { BASELINE_WHERE } from "@/lib/launch";
+import {
+  ASSESSMENT_WHERE,
+  BASELINE_WHERE,
+  RECOMMENDATIONS,
+} from "@/lib/launch";
 import { bands, notes, offerings } from "@/lib/offerings";
 
 export type Faq = { question: string; answer: string };
@@ -11,6 +15,12 @@ const [baseline, targeted, deepDive] = offerings;
 
 const baselineCredit =
   notes.find((note) => note.k === "Baseline credit")?.v ?? "";
+
+// Asked on every page that has questions, and answered the same way.
+const recommendationsFaq: Faq = {
+  question: "Do you recommend other services?",
+  answer: RECOMMENDATIONS,
+};
 
 export const offeringsFaqs: Faq[] = [
   {
@@ -32,6 +42,10 @@ export const offeringsFaqs: Faq[] = [
     question: "Can I repeat the measurements later to see what changed?",
     answer:
       "The Deep Dive includes one re-measure, 12 to 16 weeks later, on the findings you worked on. We only call something a change when it clears that measure's margin of error.",
+  },
+  {
+    question: "Where do the visit and the sessions happen?",
+    answer: `${BASELINE_WHERE} ${ASSESSMENT_WHERE}`,
   },
   {
     question: "When can I book?",
@@ -71,6 +85,7 @@ export const methodFaqs: Faq[] = [
     answer:
       "Your results reach you within 5 business days, and we walk you through them together in a debrief. The Deep Dive includes a re-measure 12 to 16 weeks later. At the re-measure we measure the areas you were working on and say whether the change clears the measure's margin of error.",
   },
+  recommendationsFaq,
   {
     question: "What if a movement is not safe for me?",
     answer:
@@ -109,6 +124,12 @@ export const baselineFaqs: Faq[] = [
     answer:
       "Within 5 business days of your visit. We then walk you through them together in a 30 minute debrief by video.",
   },
+  {
+    question: "What does the one-on-one debrief look like?",
+    answer:
+      "It is a 30 minute video call, one-on-one, with someone who has a physical fitness background and in-depth knowledge of the assessment data. We go through your one page report together: where you stand in each of the four areas, what each rating means and where to focus. You leave with a suggested next 90 days.",
+  },
+  recommendationsFaq,
   {
     question: `Does the ${baseline.price} count toward a strength assessment?`,
     answer: baselineCredit,

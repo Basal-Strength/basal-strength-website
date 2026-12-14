@@ -1,7 +1,12 @@
 // The three offerings, written once. The home page cards and the coverage
 // grid on /offerings both read from here, so they cannot disagree.
 
-import { BASELINE_WHERE, type BookingLinkKey } from "@/lib/launch";
+import {
+  ASSESSMENT_WHERE,
+  BASELINE_WHERE,
+  RECOMMENDATIONS,
+  type BookingLinkKey,
+} from "@/lib/launch";
 
 export type OfferingKey = "baseline" | "targeted" | "deepDive";
 
@@ -366,7 +371,11 @@ export const notes: { k: string; v: string }[] = [
   },
   {
     k: "Where",
-    v: BASELINE_WHERE,
+    v: `${BASELINE_WHERE} ${ASSESSMENT_WHERE}`,
+  },
+  {
+    k: "Recommending other services",
+    v: RECOMMENDATIONS,
   },
   {
     k: "Results",

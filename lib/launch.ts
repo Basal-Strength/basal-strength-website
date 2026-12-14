@@ -106,6 +106,20 @@ export const testimonials: Testimonial[] = [];
 export const BASELINE_DALLAS_FROM = "January 21";
 export const BASELINE_WHERE = `The Baseline Assessment is run at the Body Lab in PURE Yoga, in downtown Austin. From ${BASELINE_DALLAS_FROM}, it is also available at PURE Yoga in Dallas.`;
 
+// PURE's own page for the Body Lab, linked from the Baseline page.
+export const PURE_BODY_LAB_URL =
+  "https://www.pureyogatexas.com/pure-body-lab/dexa-vo2";
+
+// Where the two strength assessments run. Named on the site from 2026-12-14
+// (Fayaz); before that the site did not say.
+export const ASSESSMENT_WHERE =
+  "The Targeted and Deep Dive sessions are run at The Michanic Shop, in Austin. Their DEXA scan is a separate step at the Body Lab in PURE Yoga, in downtown Austin.";
+
+// Recommending other providers. Fayaz's wording, 2026-12-14. Written once, so
+// every page answers it the same way.
+export const RECOMMENDATIONS =
+  "Only if you ask. We have a set of partner service providers we can recommend, and we take no commission for the services they offer.";
+
 // The short form, for the line above a heading.
 export const BASELINE_CITIES = `Austin · Dallas from ${BASELINE_DALLAS_FROM}`;
 
