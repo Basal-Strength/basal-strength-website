@@ -3,6 +3,7 @@
 
 import {
   ASSESSMENT_WHERE,
+  BASELINE_DALLAS_FROM,
   BASELINE_WHERE,
   RECOMMENDATIONS,
   type BookingLinkKey,
@@ -41,7 +42,7 @@ export const offerings: Offering[] = [
       { what: "An online questionnaire" },
       {
         time: "45 min",
-        what: "Visit, including a DEXA scan if you do not have one from the last 45 days",
+        what: `Visit at PURE Yoga in Austin, or in Dallas from ${BASELINE_DALLAS_FROM}, including a DEXA scan if you do not have one from the last 45 days`,
       },
       { time: "30 min", what: "Debrief, by video" },
     ],
@@ -62,9 +63,9 @@ export const offerings: Offering[] = [
       { time: "30 min", what: "Intake call" },
       {
         time: "20 min",
-        what: "DEXA scan, if you do not have one from the last 45 days",
+        what: "DEXA scan at PURE Yoga, if you do not have one from the last 45 days",
       },
-      { time: "1 hour", what: "Strength assessment" },
+      { time: "1 hour", what: "Strength assessment at The Michanic Shop" },
       { time: "30 min", what: "Debrief, by video" },
     ],
     get: "A short report: where you stand, the top findings, what to work on and with whom. A 30 minute debrief.",
@@ -95,9 +96,9 @@ export const offerings: Offering[] = [
       { time: "30 min", what: "Intake call" },
       {
         time: "20 min",
-        what: "DEXA scan, if you do not have one from the last 45 days",
+        what: "DEXA scan at PURE Yoga, if you do not have one from the last 45 days",
       },
-      { time: "2 hours", what: "Strength assessment" },
+      { time: "2 hours", what: "Strength assessment at The Michanic Shop" },
       { time: "45 min", what: "Debrief, by video" },
     ],
     get: "The Strength Assessment Report and Appendix as PDFs, a 45 minute debrief, and the re-measure.",
@@ -170,7 +171,7 @@ export const rows: Row[] = [
   },
   {
     key: "lean",
-    label: "Limb muscle",
+    label: "Lean mass",
     group: "Strength",
     sub: true,
     cells: {
@@ -188,7 +189,7 @@ export const rows: Row[] = [
       deepDive: {
         points: [
           "Everything in the Targeted assessment",
-          "Each limb's muscle compared against its force",
+          "Each limb's lean mass compared against its force",
         ],
         inst: "DEXA scan read with the force plate results",
       },
@@ -328,7 +329,7 @@ export const bands = {
   compared: {
     label: "How you are compared",
     tag: "In all three",
-    text: "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Range of motion and upper body force are not ranked.",
+    text: "Where a published group exists, each measure is ranked against people of your age and sex. Grip and lean mass are also ranked for your height. Range of motion and upper body force are not ranked.",
   },
   aerobic: {
     label: "Aerobic fitness",

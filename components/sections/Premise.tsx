@@ -2,13 +2,11 @@ const messages = [
   {
     title:
       "One of the best indicators we have of how we function and how we age.",
-    body:
-      "How much force you can produce, how fast, and how evenly between sides predicts how you will move at seventy better than most of what is on a standard panel.",
+    body: "How much force you can produce, how fast, and how evenly between sides predicts how you will move at seventy better than most of what is on a standard panel.",
   },
   {
     title: "Made measurable, like the rest of your health.",
-    body:
-      "A physical covers your heart, your blood, sometimes your VO2. What your body can actually produce is not on the panel. We put it there: a number with a source, tracked over time, that your doctor can read.",
+    body: "A physical covers your heart, your blood, sometimes your VO2. What your body can actually produce is not on the panel. We put it there: a number with a source, tracked over time, that your doctor can read.",
   },
 ];
 
@@ -45,9 +43,9 @@ export function Premise() {
           </p>
 
           <p>
-            The early signs are ordinary enough to miss: moving a little
-            slower, stairs taking a bit more, downhill walking becoming the
-            harder direction.
+            The early signs are ordinary enough to miss: moving a little slower,
+            stairs taking a bit more, downhill walking becoming the harder
+            direction.
           </p>
 
           <p>
@@ -71,10 +69,10 @@ export function Premise() {
         </div>
 
         <p className="mt-8 max-w-[64ch] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
-          Physical capacity is the whole picture: body composition, aerobic
-          fitness, strength and movement. Strength is the part we measure in
-          depth. The Baseline shows you where you stand on all four, on one
-          page. The assessments go deep on strength.
+          Physical capacity has four areas: body composition, aerobic fitness,
+          strength and movement. Strength is the one we measure in depth. The
+          Baseline shows you where you stand in all four areas, on one page. The
+          assessments go deep on strength.
         </p>
       </div>
     </section>

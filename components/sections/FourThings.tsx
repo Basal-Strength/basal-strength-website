@@ -48,13 +48,19 @@ export function FourThings() {
             fontWeight: 600,
           }}
         >
-          We measure strength as four separate things.
+          Strength has four parts.
         </h2>
 
         <p className="mt-[28px] max-w-[64ch] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
-          They decline at different rates and respond to different work. You
-          can hold your own on one and lose ground on another for years without
+          They decline at different rates and respond to different work. You can
+          hold your own on one and lose ground on another for years without
           feeling it. So we measure each one separately.
+        </p>
+
+        <p className="mt-[16px] max-w-[64ch] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
+          The Baseline reads two of them, lean mass and grip. The Targeted
+          assessment reads three, adding power and the force in your legs and
+          upper body. The Deep Dive reads all four.
         </p>
 
         <div className="mt-10 grid gap-px border border-[var(--bs-grey-200)] bg-[var(--bs-grey-200)] sm:grid-cols-2 lg:grid-cols-4">

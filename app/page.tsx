@@ -10,6 +10,7 @@ import { PhysicianView } from "@/components/sections/PhysicianView";
 import { Founder } from "@/components/sections/Founder";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
+import { WhoFor } from "@/components/sections/WhoFor";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
   HOME_DESCRIPTION,
@@ -34,6 +35,7 @@ export default function Home() {
 
       <main>
         <Hero />
+        <WhoFor />
         <Premise />
         <FourThings />
         <VisualSummary />

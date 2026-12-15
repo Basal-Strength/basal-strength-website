@@ -34,7 +34,7 @@ const dimensions = [
     title: "Lean mass",
     question: "How much muscle you carry.",
     description:
-      "How much muscle you carry, and the only one of the four you can see. The one in the mirror, and the first to go in a stretch of weight loss or a month off training. A DEXA scan, region by region, left against right.",
+      "How much muscle you carry, and the only one of the four parts you can see. The one in the mirror, and the first to go in a stretch of weight loss or a month off training. A DEXA scan, region by region, left against right.",
     rate: "Slowest to go · the only one you can see",
     icon: "/handoff/icons/icon-muscle-mass.svg",
   },
@@ -58,13 +58,13 @@ export function PartnerEcosystem() {
             fontWeight: 600,
           }}
         >
-          We measure strength as four separate things.
+          Strength has four parts.
         </h2>
 
         <div className="mt-[28px] max-w-[64ch]">
           <p className="text-[20px] font-medium leading-[1.6] text-[var(--bs-ink)]">
-            Force is two of the four: what your muscles can produce, and what
-            you actually put into a movement.
+            Force is two of the four parts: what your muscles can produce, and
+            what you actually put into a movement.
           </p>
         </div>
 
@@ -104,8 +104,7 @@ export function PartnerEcosystem() {
                 <span
                   className="mt-1 block text-[16px] italic text-[var(--bs-grey-600)]"
                   style={{
-                    fontFamily:
-                      "var(--font-gelasio), Gelasio, Georgia, serif",
+                    fontFamily: "var(--font-gelasio), Gelasio, Georgia, serif",
                   }}
                 >
                   {dimension.question}
@@ -136,8 +135,8 @@ export function PartnerEcosystem() {
           />
 
           <figcaption className="mt-[10px] font-mono text-[11px] tracking-[0.06em] text-[var(--bs-grey-600)]">
-            Illustrative. Four parts of strength against age, drawn in the
-            order the cards describe. Not measured curves.
+            Illustrative. Four parts of strength against age, drawn in the order
+            the cards describe. Not measured curves.
           </figcaption>
         </figure>
 
@@ -159,17 +158,17 @@ export function PartnerEcosystem() {
         </p>
 
         <p className="mt-4 max-w-[64ch] text-[16px] font-medium leading-[1.6] text-[var(--bs-ink)]">
-          Together, the four form the layer everything you love stands on. The level underneath, the
-          one that has to be there before anything built on it holds. It is
-          where the name comes from.
+          Together, the four parts form the layer everything you love stands on.
+          The level underneath, the one that has to be there before anything
+          built on it holds. It is where the name comes from.
         </p>
 
         <p className="mt-4 max-w-[64ch] text-[16px] leading-[1.6] text-[var(--bs-grey-800)]">
-          None of the four is a verdict. Two may be where they should be and
-          two well short, one side years ahead of the other, and what any of it
-          means depends on what you are trying to do with your body. The report
-          says what to work on, and in what order, for the goals you came in
-          with.
+          None of the four parts is a verdict. Two may be where they should be
+          and two well short, one side years ahead of the other, and what any of
+          it means depends on what you are trying to do with your body. The
+          report says what to work on, and in what order, for the goals you came
+          in with.
         </p>
 
         {/* Actions */}

@@ -129,10 +129,11 @@ export default function AboutPage() {
               <p>
                 The chart is my own legs, November to August. On both legs the
                 muscle went down, 8% on the left and 3% on the right. On both
-                legs the force went up, 3% on the left and 24% on the right. The
-                left is the leg with the rebuilt ACL. Muscle and force are not
-                the same number, and here they moved in opposite directions on
-                the same dates. That is why we measure them separately.
+                legs the force went up, 3% on the left by August and 24% on the
+                right by mid-July, the last time it was measured. The left is
+                the leg with the rebuilt ACL. Muscle and force are not the same
+                number, and here they moved in opposite directions. That is why
+                we measure them separately.
               </p>
             </div>
 
@@ -147,9 +148,9 @@ export default function AboutPage() {
                 I spent twenty-one years at EY and left as a partner. Basal
                 Strength came after, but the work behind it started at forty, on
                 my own body. I am not a clinician. That is why someone with a
-                physical therapy background is in the room for every session,
-                and why the report is built to give your physician what they
-                need.
+                physical therapy background is in the room for both strength
+                assessments, and why the report is built to give your physician
+                what they need.
               </p>
             </div>
           </div>

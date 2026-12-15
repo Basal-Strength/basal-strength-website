@@ -3,33 +3,27 @@
 export const fits = [
   {
     title: "A report your doctor can act on.",
-    body:
-      "Every number carries its reference. Where something needs clinical eyes, the report says so and why. We measure. Your physician diagnoses and treats. You decide who sees it.",
+    body: "Every ranking names the group you are compared with. Where no published group exists, the report says so. Where something needs clinical eyes, the report says so and why. We measure. Your physician diagnoses and treats. You decide who sees it.",
   },
   {
     title: "Your trainer or physical therapist builds the program on it.",
-    body:
-      "The report puts the work in order: what first, what is bounded, what can wait. They build the plan. If you do not have someone, we introduce you to people in Austin who read our reports.",
+    body: "The report puts the work in order: what first, what is bounded, what can wait. They build the plan. If you do not have someone, ask us. We have a set of partner service providers we can recommend.",
   },
   {
     title: "Nobody takes a cut.",
-    body:
-      "We take no commission and no referral fee from anyone we send you to, and nobody pays us for clients. We are paid for the assessment, and nothing else.",
+    body: "We take no commission and no referral fee from anyone we recommend, and nobody pays us for clients. We are paid for the assessment, and nothing else.",
   },
   {
     title: "Every movement is scaled to you.",
-    body:
-      "Someone with a physical therapy background is in the room throughout and decides what is safe before anything is loaded. If a movement is not right for you, we skip it and the report says which and why.",
+    body: "In the two strength assessments, someone with a physical therapy background is in the room throughout and decides what is safe before anything is loaded. If a movement is not right for you, we skip it and the report says which and why.",
   },
   {
     title: "The numbers are ones we can stand behind.",
-    body:
-      "Where an effort was held below full to protect you, the report says so, and reads the number as at least what you can produce. At the re-measure we only call it a change when it clears the margin of error.",
+    body: "Where an effort was held below full to protect you, the report says so, and reads the number as at least what you can produce. At the re-measure we only call it a change when it clears the margin of error.",
   },
   {
     title: "Fine is an answer.",
-    body:
-      "If you are already where you need to be, the report says so and tells you what to hold.",
+    body: "If you are already where you need to be, the report says so and tells you what to hold.",
   },
 ];
 

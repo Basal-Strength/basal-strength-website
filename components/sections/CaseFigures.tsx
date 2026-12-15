@@ -1792,7 +1792,7 @@ export function CaseFigure({ figure }: { figure: CaseFigureKey }) {
     return (
       <Frame>
         <Study
-          move="Single-leg Sit To Stand"
+          move="Single-leg sit to stand"
           gap="Even force, each knee moving inward"
           detail="force within 3% · knee position seen, not measured"
         >

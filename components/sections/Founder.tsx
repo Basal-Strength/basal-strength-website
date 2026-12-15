@@ -42,9 +42,10 @@ export function Founder() {
 
             <p>
               Basal Strength exists so that system does not have to be assembled
-              one person at a time. I am not a clinician. Someone with a
-              physical therapy background takes every measurement. What I built
-              is the part that turns it into a decision.
+              one person at a time. I am not a clinician. In the two strength
+              assessments, someone with a physical therapy background takes
+              every measurement. What I built is the part that turns it into a
+              decision.
             </p>
 
             <div className="pt-1">
@@ -62,9 +63,9 @@ export function Founder() {
               <span className="mb-1 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-600)]">
                 My own legs · November 2025 to August 2026
               </span>
-              Both legs carry less muscle than they did in November. Neither
-              produces less force. The rebuilt one lost sixteen percent six
-              weeks after surgery and came back.
+              Both legs carry less muscle than they did in November. At its last
+              measurement, neither produced less force. The rebuilt one lost
+              sixteen percent six weeks after surgery and came back.
             </figcaption>
 
             <LegChart className="h-auto w-full rounded-md border border-[var(--bs-grey-200)]" />

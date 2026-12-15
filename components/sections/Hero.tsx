@@ -43,15 +43,8 @@ export function Hero() {
 
             <div className="mt-[30px] flex flex-wrap gap-3">
               <Link
-                href="#offerings"
-                className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
-              >
-                How to start
-              </Link>
-
-              <Link
                 href="/baseline"
-                className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+                className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
               >
                 Start with the Baseline · {baselinePrice}
               </Link>

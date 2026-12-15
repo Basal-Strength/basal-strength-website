@@ -56,9 +56,14 @@ export const offeringsFaqs: Faq[] = [
 
 export const methodFaqs: Faq[] = [
   {
+    question: "Do you diagnose or treat?",
+    answer:
+      "No. We measure and report. Where something needs clinical eyes, the report says so and why. Your physician diagnoses and treats.",
+  },
+  {
     question: "Who are my results compared with?",
     answer:
-      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Upper body force is measured too, but there is no published group to compare it against, and the report says so.",
+      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and lean mass are also ranked for your height. Upper body force is measured too, but there is no published group to compare it against, and the report says so.",
   },
   {
     question: "Can I take the report to my doctor?",
@@ -89,7 +94,7 @@ export const methodFaqs: Faq[] = [
   {
     question: "What if a movement is not safe for me?",
     answer:
-      "We do not run it. Someone with a physical therapy background is in the room for the whole session, every movement is scaled to your ability, and the report names anything we skipped and why.",
+      "We do not run it. In the two strength assessments, someone with a physical therapy background is in the room for the whole session, every movement is scaled to your ability, and the report names anything we skipped and why.",
   },
 ];
 
@@ -117,7 +122,7 @@ export const baselineFaqs: Faq[] = [
   {
     question: "Who are my results compared with?",
     answer:
-      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and limb muscle are also ranked for your height. Range of motion is not ranked.",
+      "Where a published group exists, each measure is ranked against people of your age and sex. Grip and lean mass are also ranked for your height. Range of motion is not ranked.",
   },
   {
     question: "When do I get my results?",

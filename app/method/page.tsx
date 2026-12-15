@@ -57,8 +57,8 @@ const steps = [
     number: "02",
     title: "Measurement",
     description:
-      "Range of motion at hips, shoulders, and ankles, measured with a goniometer. Grip on a dynamometer, both hands. On VALD force plates you jump, land, balance with your eyes closed, and pull against a fixed bar, so the plates record how much force each side produces. In the Deep Dive, a velocity sensor reads bar speed under load, which gives us your lifts without a maximal attempt. A DEXA scan gives us the lean mass. Someone with a physical therapy background watches all of it.",
-    when: "1 or 2 hrs · session",
+      "In the two strength assessments, range of motion at hips, shoulders and ankles is measured with a goniometer, and grip on a dynamometer, both hands. On VALD force plates you jump, land, balance with your eyes closed, and pull against a fixed bar, so the plates record how much force each side produces. In the Deep Dive, a velocity sensor reads bar speed under load, which gives us your lifts without a maximal attempt. A DEXA scan gives us the lean mass. Someone with a physical therapy background watches all of it. The Baseline is shorter: a DEXA scan, grip, and your shoulders and hips captured on video.",
+    when: "45 min to 2 hrs · session",
   },
   {
     number: "03",
@@ -263,7 +263,7 @@ export default function MethodPage() {
                   className="block border border-[var(--bs-grey-200)] bg-white p-5 transition-colors hover:border-[var(--bs-ink)] max-sm:p-3"
                 >
                   <Image
-                    src="/samples/sample-where-you-stand-robert.png"
+                    src="/samples/sample-deep-dive-where-you-stand.png"
                     alt="Page two of a sample Deep Dive report, Where you stand: each part of strength with its rating, its percentile, the left and right difference and the finding it belongs to"
                     width={1420}
                     height={1945}
@@ -307,8 +307,8 @@ export default function MethodPage() {
               </p>
 
               <p className="text-[20px] font-medium text-[var(--bs-ink)]">
-                Two people hold what the plate does not. Both are in the room
-                with you.
+                Two people hold what the plate does not. In the two strength
+                assessments, both are in the room with you.
               </p>
             </div>
 
@@ -356,8 +356,8 @@ export default function MethodPage() {
                   <b className="mb-[6px] block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--bs-grey-400)]">
                     What I do
                   </b>
-                  Measure, read it against you rather than against the
-                  population, write it down, and sit with you while you read it.
+                  Measure, read it against people your age and against you,
+                  write it down, and sit with you while you read it.
                 </div>
               </article>
 
@@ -391,7 +391,7 @@ export default function MethodPage() {
                   watching sees the side that gives out only once you are tired,
                   the form that changes as load climbs, and the compensation
                   that points to an old injury you did not think to mention.
-                  Nothing gets written down until it matches what he saw.
+                  What he sees goes in the report beside the numbers.
                 </p>
 
                 <div className="mt-auto border-t border-[var(--bs-grey-200)] pt-4 text-[14px] leading-[1.55] text-[var(--bs-ink)]">
@@ -406,9 +406,9 @@ export default function MethodPage() {
 
             <div className="mt-7 flex max-w-[64ch] flex-col gap-4 text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
               <p>
-                If you do not have a physician or a therapist, we can point you
-                toward people in Austin who read these reports. We take nothing
-                for the introduction.
+                If you do not have a physician or a therapist, ask us. We have a
+                set of partner service providers we can recommend, and we take
+                no commission for the services they offer.
               </p>
             </div>
           </div>

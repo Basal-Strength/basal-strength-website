@@ -188,13 +188,13 @@ export const samples = {
   report: {
     label: "Deep Dive sample: a man in his late forties",
     pages: "7 pages",
-    url: "/samples/sample-strength-assessment-robert.pdf" as string | null,
+    url: "/samples/sample-deep-dive-strength-assessment-1.pdf" as string | null,
     owed: "The first de-identified sample report.",
   },
   reportTwo: {
     label: "Deep Dive sample: a woman in her early forties",
     pages: "7 pages",
-    url: "/samples/sample-strength-assessment-rania.pdf" as string | null,
+    url: "/samples/sample-deep-dive-strength-assessment-2.pdf" as string | null,
     owed: "The second de-identified sample report.",
   },
 };
