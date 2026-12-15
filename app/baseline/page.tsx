@@ -5,6 +5,7 @@ import { Footer } from "@/components/sections/Footer";
 import { PageFaqs } from "@/components/sections/PageFaqs";
 import { BookLink } from "@/components/ui/BookLink";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { RunAtPure } from "@/components/ui/RunAtPure";
 import { baselineFaqs } from "@/lib/faqs";
 import {
   BASELINE_CITIES,
@@ -168,26 +169,6 @@ function BookNow({ dark = false }: { dark?: boolean }) {
   );
 }
 
-// The PURE Yoga and Basal Strength lockup from the co-branded flyers, on the
-// two dark blocks, to show where the Baseline is run.
-function RunAtPure() {
-  return (
-    <div className="mt-[28px] flex flex-wrap items-center gap-x-5 gap-y-3">
-      <Image
-        src="/pure-yoga-and-basal-strength.png"
-        alt="PURE Yoga + Fitness and Basal Strength"
-        width={1842}
-        height={338}
-        sizes="300px"
-        className="h-[46px] w-auto"
-      />
-      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--bs-grey-400)]">
-        Run at the Body Lab in PURE Yoga
-      </span>
-    </div>
-  );
-}
-
 export default function BaselinePage() {
   const showSample = Boolean(samples.baseline.url) || REVIEW;
 
@@ -240,7 +221,7 @@ export default function BaselinePage() {
                 ))}
               </dl>
 
-              <RunAtPure />
+              <RunAtPure className="mt-[28px]" />
 
               <div className="mt-[30px]">
                 <BookNow dark />
@@ -472,7 +453,7 @@ export default function BaselinePage() {
               evening and weekend times.
             </p>
 
-            <RunAtPure />
+            <RunAtPure className="mt-[28px]" />
 
             <a
               href={PURE_BODY_LAB_URL}

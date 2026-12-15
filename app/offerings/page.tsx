@@ -17,6 +17,7 @@ import {
 } from "@/lib/offerings";
 import { PageFaqs } from "@/components/sections/PageFaqs";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { RunAtPure } from "@/components/ui/RunAtPure";
 import { offeringsFaqs } from "@/lib/faqs";
 import { offeringsSchema, pageMeta, PAGES } from "@/lib/seo";
 
@@ -187,14 +188,26 @@ export default function OfferingsPage() {
               {notes.map((note) => (
                 <div className="of-note" key={note.k}>
                   <span className="of-nk">{note.k}</span>
-                  <span>{note.v}</span>
+                  <span>
+                    {note.v}
+                    {note.k === "Where" && (
+                      <RunAtPure
+                        panel
+                        caption="The Baseline is run at the Body Lab in PURE Yoga"
+                        className="mt-[12px] w-fit max-w-full"
+                      />
+                    )}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <PageFaqs title="Questions about cost and booking" faqs={offeringsFaqs} />
+        <PageFaqs
+          title="Questions about cost and booking"
+          faqs={offeringsFaqs}
+        />
       </main>
 
       <Footer />
