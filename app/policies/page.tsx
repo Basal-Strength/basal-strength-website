@@ -1,40 +1,32 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
-import { Placeholder } from "@/components/ui/Placeholder";
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE,
-  CONTACT_PHONE_HREF,
-} from "@/lib/launch";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/launch";
+import { privacyNotice, refundRule, type PolicyLine } from "@/lib/policies";
 import { pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Policies and contact · Basal Strength",
   description:
-    "Refunds and no-shows, the privacy notice, and how to reach Basal Strength.",
+    "Refunds and no-shows, privacy, and how to reach Basal Strength.",
   path: PAGES.policies,
 });
 
-// Shown on the live site only if a policy's wording is still missing.
-const pending = (
-  <p>
-    The wording is being finalised. Email {CONTACT_EMAIL} with any question in
-    the meantime.
-  </p>
-);
+const heading =
+  "mb-3 text-[22px] font-semibold tracking-[-0.02em] text-[var(--bs-ink)]";
+const body = "text-[15.5px] leading-[1.6] text-[var(--bs-grey-600)]";
 
-const sections = [
-  {
-    id: "refunds",
-    title: "Refunds and no-shows",
-    owed: "Refund and no-show rule. Wording to come after December 8.",
-  },
-  {
-    id: "privacy",
-    title: "Privacy notice",
-    owed: "Privacy notice and agreement wording, from the attorney. Due December 14 to 16.",
-  },
-];
+function Lines({ lines }: { lines: PolicyLine[] }) {
+  return (
+    <dl className="grid gap-5">
+      {lines.map((line) => (
+        <div key={line.k}>
+          <dt className="font-semibold text-[var(--bs-ink)]">{line.k}</dt>
+          <dd className="mt-1">{line.v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function PoliciesPage() {
   return (
@@ -58,21 +50,25 @@ export default function PoliciesPage() {
             </h1>
 
             <div className="mt-12 grid max-w-[820px] gap-[44px]">
-              {sections.map((section) => (
-                <div
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-24"
-                >
-                  <h2 className="mb-3 text-[22px] font-semibold tracking-[-0.02em] text-[var(--bs-ink)]">
-                    {section.title}
-                  </h2>
-
-                  <div className="text-[15.5px] leading-[1.6] text-[var(--bs-grey-600)]">
-                    <Placeholder owed={section.owed} fallback={pending} />
-                  </div>
+              <div id="refunds" className="scroll-mt-24">
+                <h2 className={heading}>Refunds and no-shows</h2>
+                <div className={body}>
+                  <Lines lines={refundRule} />
+                  <p className="mt-5">
+                    To move or cancel a visit, call {CONTACT_PHONE} or email{" "}
+                    {CONTACT_EMAIL}.
+                  </p>
                 </div>
-              ))}
+              </div>
+
+              <div id="privacy" className="scroll-mt-24">
+                <h2 className={heading}>Privacy</h2>
+                <div className={body}>
+                  <p>
+                    {privacyNotice} Questions? Email {CONTACT_EMAIL}.
+                  </p>
+                </div>
+              </div>
 
               <div id="contact-details" className="scroll-mt-24">
                 <h2 className="mb-3 text-[22px] font-semibold tracking-[-0.02em] text-[var(--bs-ink)]">

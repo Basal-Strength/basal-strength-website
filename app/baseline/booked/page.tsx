@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
+import { baselineChangeRule } from "@/lib/policies";
 import { BookLink } from "@/components/ui/BookLink";
 import { Placeholder } from "@/components/ui/Placeholder";
 import {
@@ -190,9 +191,16 @@ export default function BookedPage() {
                 </a>
               </p>
 
-              <div className="mt-4">
-                <Placeholder owed="The reschedule and no-show rule, once decided (tracker: no-shows and reschedules)." />
-              </div>
+              <dl className="mt-6 grid max-w-[44ch] gap-4 text-[15px] leading-[1.55]">
+                {baselineChangeRule.map((line) => (
+                  <div key={line.k}>
+                    <dt className="font-semibold text-[var(--bs-ink)]">
+                      {line.k}
+                    </dt>
+                    <dd className="text-[var(--bs-grey-600)]">{line.v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="lg:border-l lg:border-[var(--bs-grey-200)] lg:pl-12">

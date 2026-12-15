@@ -1,6 +1,5 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CONTACT_EMAIL } from "@/lib/launch";
 import { BUSINESS_ID, pageMeta, PAGES, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -150,10 +149,6 @@ export default function DoctorsOfficeStory() {
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--bs-grey-600)]">
               <time dateTime={PUBLISHED}>{PUBLISHED_SHOWN}</time>
             </p>
-
-            <div className="mt-6 max-w-[68ch]">
-              <Placeholder owed="Text as of December 3, from the shared document, with the three wording changes Dr. Hakeem agreed to in its comments. Final once the document is closed out. The date above is the launch date; it changes if this page goes live earlier." />
-            </div>
 
             <div className="mt-10 flex max-w-[68ch] flex-col gap-4 text-[17px] leading-[1.65] text-[var(--bs-grey-800)]">
               <p>
