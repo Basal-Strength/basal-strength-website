@@ -107,7 +107,34 @@ export type Testimonial = {
   photo?: string;
   photoAlt?: string;
 };
-export const testimonials: Testimonial[] = [];
+// On the site from 2026-12-14: Fayaz confirmed each client's approval of the
+// wording, the byline and the picture that day.
+export const testimonials: Testimonial[] = [
+  {
+    name: "John Shipley",
+    descriptor: "Director at EY",
+    quote:
+      "I wanted to take the guesswork out of getting back into shape. A demanding corporate job took a toll on my fitness. I had lost muscle. An old back injury started bothering me again.\n\nBasal Strength helped me understand where my body is today: where I'm strong, where my limits are and what I need to prioritize. Now, I've got clarity and confidence about how to build my body back stronger for the long term.",
+    photo: "/testimonials/john.jpg",
+    photoAlt: "John Shipley",
+  },
+  {
+    name: "Jani Tuomi",
+    descriptor: "ATX-based HealthTech Founder",
+    quote:
+      "There were some things I knew going into the assessment. I knew my lower body was stronger than my upper body. But I discovered things I hadn't seen, including left-right differences that weren't helping my backswing in golf.\n\nBasal Strength gave me a whole-body view and showed me where to focus. I changed my workouts to build strength on my left side, improve flexibility on my right, and increase my range of motion.\n\nWhen I retested, I could see that the work was paying off. My numbers have moved in the right direction. It gave me confidence that I'm on the right path, while also showing me where I still have work to do.",
+    photo: "/testimonials/jani.jpg",
+    photoAlt: "Jani Tuomi",
+  },
+  {
+    name: "Tala Nimri",
+    descriptor: "Director of GTM Ops and Technology at Q2",
+    quote:
+      "I'm no stranger to fitness. I train at CrossFit five days a week. I track my nutrition, glucose, and body composition. But I had no good way of knowing whether what I was doing now was the right path for where I wanted to be decades from now.\n\nBasal Strength changed that. While I could lift a lot, I learned that my power lagged behind my strength. I built more mobility into my warm-ups and added box jumps and sprinting to train power more directly. It helped me adapt my training around the kind of active life I want decades from now.",
+    photo: "/testimonials/tala.jpg",
+    photoAlt: "Tala Nimri",
+  },
+];
 
 // Where the Baseline runs. Fayaz's wording, 2026-12-09. Written once, so the
 // Baseline page and its questions say the same thing.
