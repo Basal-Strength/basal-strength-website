@@ -12,7 +12,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
-import { Antonio, Inter_Tight } from "next/font/google";
+import { Antonio, Inter } from "next/font/google";
 
 const gelasio = localFont({
   src: "../public/fonts/Gelasio-VariableFont_wght.ttf",
@@ -40,9 +40,9 @@ const ibmPlexMono = localFont({
   variable: "--font-ibm-mono",
 });
 
-const interTight = Inter_Tight({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter-tight",
+  variable: "--font-inter",
 });
 
 const antonio = Antonio({
@@ -66,10 +66,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${interTight.variable} ${antonio.variable} ${gelasio.variable} ${ibmPlexMono.variable} antialiased`}
-      >
+    // The font variables sit on <html>, not <body>: globals.css reads them at
+    // :root, and a variable defined lower down is thrown away there.
+    <html
+      lang="en"
+      className={`${inter.variable} ${antonio.variable} ${gelasio.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="antialiased">
         <JsonLd data={businessSchema()} />
         <SourceCapture />
         {/* Visit counts by page, partner (src) and channel (via). See VisitCounter. */}

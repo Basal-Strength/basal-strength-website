@@ -8,7 +8,7 @@
 // Set through style, not the font-family attribute: an attribute cannot read
 // a CSS variable, so the site's own faces would not load.
 const DISPLAY = "var(--font-antonio), Antonio, Impact, sans-serif";
-const SANS = "var(--font-inter-tight), system-ui, sans-serif";
+const SANS = "var(--font-inter), system-ui, sans-serif";
 const MONO = "var(--font-ibm-mono), ui-monospace, monospace";
 
 const INK = "#0b0b10";
