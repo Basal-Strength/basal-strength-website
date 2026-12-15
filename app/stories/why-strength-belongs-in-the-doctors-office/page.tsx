@@ -10,7 +10,7 @@ const DESCRIPTION =
 
 // The day this page goes live. Set to the launch date; change it if the page
 // is published earlier. The date shown on the page is written from it.
-const PUBLISHED = "2026-12-28";
+const PUBLISHED = "2026-12-15";
 const PUBLISHED_SHOWN = new Date(`${PUBLISHED}T12:00:00Z`).toLocaleDateString(
   "en-US",
   { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
@@ -56,7 +56,7 @@ const exchanges: Exchange[] = [
     question:
       "You studied philosophy before becoming a physician, and that background still shapes how you think about medicine. How did you come to define what it means to be actually healthy?",
     answer: [
-      "It took me awhile to come up with a good working definition of health. But essentially my definition is the capacity to pursue a life that you find worth living over a lifetime.",
+      "It took me a while to come up with a good working definition of health. But essentially my definition is the capacity to pursue a life that you find worth living over a lifetime.",
       <>
         I went to an osteopathic medical school, and one foundational quote in
         our training went something like this: “The role of a physician is to

@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
 import { baselineChangeRule } from "@/lib/policies";
 import { BookLink } from "@/components/ui/BookLink";
-import { Placeholder } from "@/components/ui/Placeholder";
 import {
   bookingLinks,
   CONTACT_EMAIL,
@@ -37,14 +36,12 @@ const next: {
   title: string;
   text: string;
   list?: string[];
-  owed?: string;
 }[] = [
   {
     number: "01",
     when: "Now",
     title: "Check your email",
     text: "A confirmation with your visit time and the address is on its way. If it has not arrived in ten minutes, look in spam, then call or email us.",
-    owed: "Confirmation email: what it says, who sends it (the booking form or the scheduler), and that it carries the address.",
   },
   {
     number: "02",
@@ -55,9 +52,9 @@ const next: {
       "Wear clothes you can move in, with no metal: no zips, buttons, underwire or jewelry.",
       "Finish the questionnaire if you have not yet. It takes about ten minutes.",
       "If you have a VO2 max from a watch or a lab, bring the number and the date.",
-      "If you might be pregnant, tell us before the visit.",
+      "Drink water as you normally would, skip a large meal right before, and empty your bladder just before the scan.",
+      "If you are or might be pregnant, or had a recent imaging test with contrast, tell us before the visit.",
     ],
-    owed: "Check this list against the studio's own scan instructions (recent contrast or barium studies, pregnancy screen).",
   },
   {
     number: "03",
@@ -153,12 +150,6 @@ export default function BookedPage() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                  )}
-
-                  {step.owed && (
-                    <div className="mt-3">
-                      <Placeholder owed={step.owed} />
-                    </div>
                   )}
 
                   <span className="mt-auto pt-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-400)]">
