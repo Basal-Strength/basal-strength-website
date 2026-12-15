@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { offerings } from "@/lib/offerings";
 
 // Read from the offerings, so the button cannot disagree with the cards.
@@ -21,51 +20,59 @@ export function Hero() {
           className="h-[84px] w-[84px]"
         />
 
-        <div className="mt-[22px] font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-indigo)]">
-          Strength Assessment for Functional and Longevity Medicine · Austin, Texas
-        </div>
+        <div className="grid items-center gap-x-[56px] gap-y-[40px] lg:grid-cols-[minmax(0,1fr)_420px]">
+          <div>
+            <div className="mt-[22px] font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--bs-indigo)]">
+              Strength Assessment for Functional and Longevity Medicine ·
+              Austin, Texas
+            </div>
 
-        <h1
-          className="mt-[26px] max-w-[18ch] text-[clamp(38px,5.2vw,72px)] uppercase leading-[0.95] tracking-[-0.01em]"
-          style={{
-            fontFamily: "var(--font-antonio), Antonio, sans-serif",
-          }}
-        >
-          Will my body keep up with the life I want to live?
-        </h1>
+            <h1
+              className="mt-[26px] max-w-[18ch] text-[clamp(38px,5.2vw,72px)] uppercase leading-[0.95] tracking-[-0.01em]"
+              style={{
+                fontFamily: "var(--font-antonio), Antonio, sans-serif",
+              }}
+            >
+              Will my body keep up with the life I want to live?
+            </h1>
 
-        <p className="mt-[30px] max-w-[620px] text-[20px] leading-[1.55] text-[var(--bs-grey-200)]">
-          We measure how strong you are, find the limits you can&apos;t feel
-          yet, and tell you what to work on first.
-        </p>
+            <p className="mt-[30px] max-w-[620px] text-[20px] leading-[1.55] text-[var(--bs-grey-200)]">
+              We measure how strong you are, find the limits you can&apos;t feel
+              yet, and tell you what to work on first.
+            </p>
 
-        <div className="mt-[30px] flex flex-wrap gap-3">
-          <Link
-            href="#offerings"
-            className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
-          >
-            How to start
-          </Link>
+            <div className="mt-[30px] flex flex-wrap gap-3">
+              <Link
+                href="#offerings"
+                className="inline-flex min-h-[54px] items-center justify-center bg-[var(--bs-indigo)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--bs-ink)] transition-opacity hover:opacity-90"
+              >
+                How to start
+              </Link>
 
-          <Link
-            href="/baseline"
-            className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
-          >
-            Start with the Baseline · {baselinePrice}
-          </Link>
+              <Link
+                href="/baseline"
+                className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+              >
+                Start with the Baseline · {baselinePrice}
+              </Link>
 
-          <Link
-            href="/method#report"
-            className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
-          >
-            See a sample report
-          </Link>
-        </div>
+              <Link
+                href="/method#report"
+                className="inline-flex min-h-[54px] items-center justify-center border border-[var(--bs-grey-600)] px-[28px] font-mono text-[12px] uppercase tracking-[0.12em] text-white transition-colors hover:border-white"
+              >
+                See a sample report
+              </Link>
+            </div>
+          </div>
 
-        <div className="mt-[22px] max-w-[620px]">
-          <Placeholder
-            dark
-            owed="Photograph of the room: the force plates, the rack, a measurement being taken. No clients in frame."
+          <Image
+            src="/session/foot-onto-the-plates.jpg"
+            alt="One foot on the left of two force plates, with the pulling straps at each side"
+            width={1112}
+            height={712}
+            priority
+            sizes="(min-width: 1024px) 420px, 100vw"
+            className="aspect-[3/2] w-full border border-[var(--bs-grey-800)] object-cover object-[20%_50%] lg:aspect-square"
           />
         </div>
 

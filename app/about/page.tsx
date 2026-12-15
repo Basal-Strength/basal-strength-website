@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
+import { LegChart } from "@/components/sections/LegChart";
 import { pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -115,16 +116,10 @@ export default function AboutPage() {
             </div>
 
             <figure className="mt-[34px] max-w-[700px]">
-              <Image
-                src="/handoff/chart-about-muscle-vs-force.svg"
-                alt="Two line charts comparing changes in muscle mass and force in each leg from November 2025 to August 2026"
-                width={820}
-                height={840}
-                className="h-auto w-full rounded-md border border-[var(--bs-grey-800)]"
-              />
+              <LegChart className="h-auto w-full rounded-md border border-[var(--bs-grey-800)]" />
 
               <figcaption className="mt-[10px] font-mono text-[11px] tracking-[0.06em] text-[var(--bs-grey-600)]">
-                Percent change from November 2025. Muscle: leg lean mass, DEXA,
+                Percent change from November 2025. Lean mass: each leg, DEXA,
                 four dates. Force: peak force, dynamometer, five dates. Right
                 leg not measured in August.
               </figcaption>
@@ -134,10 +129,10 @@ export default function AboutPage() {
               <p>
                 The chart is my own legs, November to August. On both legs the
                 muscle went down, 8% on the left and 3% on the right. On both
-                legs the force went up, 3% on the left and 24% on the right.
-                The left is the leg with the rebuilt ACL. Muscle and force are
-                not the same number, and here they moved in opposite directions
-                on the same dates. That is why we measure them separately.
+                legs the force went up, 3% on the left and 24% on the right. The
+                left is the leg with the rebuilt ACL. Muscle and force are not
+                the same number, and here they moved in opposite directions on
+                the same dates. That is why we measure them separately.
               </p>
             </div>
 
@@ -153,8 +148,8 @@ export default function AboutPage() {
                 Strength came after, but the work behind it started at forty, on
                 my own body. I am not a clinician. That is why someone with a
                 physical therapy background is in the room for every session,
-                and why the report
-                is built to give your physician what they need.
+                and why the report is built to give your physician what they
+                need.
               </p>
             </div>
           </div>

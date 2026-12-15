@@ -17,6 +17,34 @@ export const metadata = pageMeta({
   path: PAGES.method,
 });
 
+// Frames from the session film.
+const session = [
+  {
+    src: "/session/two-feet-on-the-plates.jpg",
+    width: 1992,
+    height: 1009,
+    position: "object-[48%_50%]",
+    alt: "Two feet from above, each standing on its own force plate",
+    caption: "Each foot on its own force plate",
+  },
+  {
+    src: "/session/hands-on-the-bar.jpg",
+    width: 1382,
+    height: 1125,
+    position: "object-[50%_30%]",
+    alt: "Two hands gripping a bar strapped down to the force plates",
+    caption: "A pull on a bar that does not move",
+  },
+  {
+    src: "/session/reading-the-tablet.jpg",
+    width: 1992,
+    height: 1242,
+    position: "object-[50%_80%]",
+    alt: "The assessor reading force on a tablet while the pull happens",
+    caption: "The force, read as it is produced",
+  },
+];
+
 const steps = [
   {
     number: "01",
@@ -107,6 +135,24 @@ export default function MethodPage() {
                     {step.when}
                   </span>
                 </article>
+              ))}
+            </div>
+
+            <div className="mt-[26px] grid gap-x-5 gap-y-7 sm:grid-cols-3">
+              {session.map((frame) => (
+                <figure key={frame.src}>
+                  <Image
+                    src={frame.src}
+                    alt={frame.alt}
+                    width={frame.width}
+                    height={frame.height}
+                    sizes="(min-width: 1200px) 365px, (min-width: 640px) 33vw, 100vw"
+                    className={`aspect-[4/3] w-full object-cover ${frame.position}`}
+                  />
+                  <figcaption className="mt-[10px] font-mono text-[11px] tracking-[0.06em] text-[var(--bs-grey-600)]">
+                    {frame.caption}
+                  </figcaption>
+                </figure>
               ))}
             </div>
 

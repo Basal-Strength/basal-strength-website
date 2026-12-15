@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { LegChart } from "@/components/sections/LegChart";
 
 // The short founder story for the home page. The whole of it is on /about,
 // and the two must agree on every fact.
@@ -28,23 +28,23 @@ export function Founder() {
           <div className="flex max-w-[60ch] flex-col gap-[16px] text-[17px] leading-[1.6] text-[var(--bs-grey-800)]">
             <p>
               At forty my back hurt all the time and a twice-repaired knee kept
-              breaking down. The imaging showed nothing concrete. I started
-              with a trainer and kept getting hurt. A physical therapist with a
-              force plate found a thirty percent strength gap between my legs
-              that nobody had measured, and put the work in order.
+              breaking down. The imaging showed nothing concrete. I started with
+              a trainer and kept getting hurt. A physical therapist with a force
+              plate found a thirty percent strength gap between my legs that
+              nobody had measured, and put the work in order.
             </p>
 
             <p>
-              Four years later I was on a surfboard at Santa Teresa with my
-              kids watching from the water. Then I tore my ACL skiing in
-              January 2026. Same system, rebuilding.
+              Four years later I was on a surfboard at Santa Teresa with my kids
+              watching from the water. Then I tore my ACL skiing in January
+              2026. Same system, rebuilding.
             </p>
 
             <p>
-              Basal Strength exists so that system does not have to be
-              assembled one person at a time. I am not a clinician. Someone
-              with a physical therapy background takes every measurement. What
-              I built is the part that turns it into a decision.
+              Basal Strength exists so that system does not have to be assembled
+              one person at a time. I am not a clinician. Someone with a
+              physical therapy background takes every measurement. What I built
+              is the part that turns it into a decision.
             </p>
 
             <div className="pt-1">
@@ -67,18 +67,12 @@ export function Founder() {
               weeks after surgery and came back.
             </figcaption>
 
-            <Image
-              src="/handoff/chart-about-muscle-vs-force.svg"
-              alt="Two line charts comparing changes in muscle mass and force in each leg from November 2025 to August 2026"
-              width={820}
-              height={840}
-              className="h-auto w-full rounded-md border border-[var(--bs-grey-200)]"
-            />
+            <LegChart className="h-auto w-full rounded-md border border-[var(--bs-grey-200)]" />
 
             <p className="mt-[10px] font-mono text-[11px] leading-[1.5] tracking-[0.06em] text-[var(--bs-grey-600)]">
-              Percent change from November 2025. Muscle: leg lean mass, DEXA,
-              four dates. Force: peak force, dynamometer, five dates. Right leg
-              not measured in August. Left is the leg with the rebuilt ACL.
+              Percent change from November 2025. Lean mass: each leg, DEXA, four
+              dates. Force: peak force, dynamometer, five dates. Right leg not
+              measured in August. Left is the leg with the rebuilt ACL.
             </p>
           </figure>
         </div>
