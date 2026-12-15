@@ -104,7 +104,8 @@ function crossing(force: Reading[], muscle: Reading[]) {
 }
 
 function signed(pct: number) {
-  const whole = Math.round(pct);
+  // Halves round away from zero, so -15.5 reads 16, as the page says.
+  const whole = Math.sign(pct) * Math.round(Math.abs(pct));
   return `${whole > 0 ? "+" : whole < 0 ? "−" : ""}${Math.abs(whole)}%`;
 }
 
