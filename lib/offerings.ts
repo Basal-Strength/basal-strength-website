@@ -32,7 +32,7 @@ export type Offering = {
 export const offerings: Offering[] = [
   {
     key: "baseline",
-    name: "Physical Capacity Baseline",
+    name: "Basal Baseline",
     price: "$300",
     credit: "Complete on its own",
     quote: "I want to know where I stand across my body.",

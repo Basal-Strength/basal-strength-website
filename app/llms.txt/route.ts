@@ -71,7 +71,7 @@ function build(): string {
     "",
     `- [Home](${SITE_URL}${PAGES.home})`,
     `- [What each offering measures and costs](${SITE_URL}${PAGES.offerings})`,
-    `- [The Physical Capacity Baseline, on its own](${SITE_URL}${PAGES.baseline})`,
+    `- [The Basal Baseline, on its own](${SITE_URL}${PAGES.baseline})`,
     `- [How the assessment works](${SITE_URL}${PAGES.method})`,
     `- [About the founder](${SITE_URL}${PAGES.about})`,
     `- [Why strength belongs in the doctor's office, a conversation with Dr. Zain Hakeem](${SITE_URL}${PAGES.physicianView})`,

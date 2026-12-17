@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { BookLink } from "@/components/ui/BookLink";
+import { bookingLinks } from "@/lib/launch";
 
 export function Header() {
   const pathname = usePathname();
@@ -14,6 +16,15 @@ export function Header() {
   };
 
   const closeMenu = () => setMenuOpen(false);
+
+  // On the Baseline pages the Book button goes straight to Baseline booking.
+  // Everywhere else it goes to the three offerings on the home page.
+  const baselineBooking = pathname.startsWith("/baseline")
+    ? bookingLinks.baselineBook.url
+    : null;
+
+  const bookClass =
+    "border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[14px] py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[var(--bs-grey-800)]";
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--bs-grey-200)] bg-white/95 backdrop-blur-md">
@@ -120,13 +131,15 @@ export function Header() {
             Menu
           </button>
 
-          <Link
-            href="/#offerings"
-            className="border border-[var(--bs-ink)] bg-[var(--bs-ink)] px-[14px] py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[var(--bs-grey-800)]"
-            onClick={closeMenu}
-          >
-            Book
-          </Link>
+          {baselineBooking ? (
+            <BookLink href={baselineBooking} className={bookClass}>
+              Book
+            </BookLink>
+          ) : (
+            <Link href="/#offerings" className={bookClass} onClick={closeMenu}>
+              Book
+            </Link>
+          )}
         </nav>
       </div>
 

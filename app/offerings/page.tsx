@@ -24,7 +24,7 @@ import { offeringsSchema, pageMeta, PAGES } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "What it costs · Basal Strength",
   description:
-    "The Physical Capacity Baseline, the Targeted Strength Assessment and the Deep Dive Strength Assessment: what each one measures and what it costs.",
+    "The Basal Baseline, the Targeted Strength Assessment and the Deep Dive Strength Assessment: what each one measures and what it costs.",
   path: PAGES.offerings,
 });
 

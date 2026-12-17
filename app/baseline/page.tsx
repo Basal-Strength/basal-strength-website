@@ -179,7 +179,7 @@ export default function BaselinePage() {
       <main>
         <section className="bg-[var(--bs-ink)] text-white">
           <div
-            className={`mx-auto grid max-w-[1200px] gap-x-14 gap-y-12 px-8 pb-[72px] pt-[86px] max-sm:px-[18px] ${
+            className={`mx-auto grid max-w-[1200px] gap-x-14 gap-y-12 px-8 pb-[72px] pt-[86px] max-sm:px-[18px] max-sm:pt-[40px] ${
               showSample
                 ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] lg:items-center"
                 : ""
@@ -191,28 +191,28 @@ export default function BaselinePage() {
               </div>
 
               <h1
-                className="mt-[26px] max-w-[17ch] text-[clamp(38px,5.2vw,72px)] uppercase leading-[0.95] tracking-[-0.01em]"
+                className="mt-[26px] max-w-[17ch] text-[clamp(38px,5.2vw,72px)] max-sm:mt-[18px] uppercase leading-[0.95] tracking-[-0.01em]"
                 style={antonio}
               >
                 &ldquo;{baseline.quote}&rdquo;
               </h1>
 
-              <p className="mt-[30px] max-w-[620px] text-[20px] leading-[1.55] text-[var(--bs-grey-200)]">
+              <p className="mt-[30px] max-w-[620px] text-[20px] leading-[1.55] text-[var(--bs-grey-200)] max-sm:mt-[18px] max-sm:text-[17px] max-sm:leading-[1.5]">
                 {baseline.different}
               </p>
 
-              <dl className="mt-[34px] grid max-w-[760px] gap-px border border-[var(--bs-grey-800)] bg-[var(--bs-grey-800)] sm:grid-cols-3">
+              <dl className="mt-[34px] grid max-w-[760px] grid-cols-3 gap-px border border-[var(--bs-grey-800)] bg-[var(--bs-grey-800)] max-sm:mt-[22px]">
                 {[
                   { k: "Price", v: baseline.price },
                   { k: "One visit", v: "45 minutes" },
                   { k: "Debrief, by video", v: "30 minutes" },
                 ].map((fact) => (
-                  <div key={fact.k} className="bg-[var(--bs-ink)] px-5 py-4">
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--bs-grey-400)]">
+                  <div key={fact.k} className="bg-[var(--bs-ink)] px-5 py-4 max-sm:px-[10px] max-sm:py-3">
+                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--bs-grey-400)] max-sm:min-h-[2.7em] max-sm:text-[9.5px] max-sm:leading-[1.35] max-sm:tracking-[0.08em]">
                       {fact.k}
                     </dt>
                     <dd
-                      className="mt-2 text-[30px] font-semibold uppercase leading-none"
+                      className="mt-2 text-[30px] font-semibold uppercase leading-none max-sm:text-[19px]"
                       style={antonio}
                     >
                       {fact.v}
@@ -221,9 +221,9 @@ export default function BaselinePage() {
                 ))}
               </dl>
 
-              <RunAtPure className="mt-[28px]" />
+              <RunAtPure className="mt-[28px] max-sm:mt-[20px]" />
 
-              <div className="mt-[30px]">
+              <div className="mt-[30px] max-sm:mt-[20px]">
                 <BookNow dark />
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function BaselinePage() {
                     >
                       <Image
                         src={samples.baseline.image}
-                        alt="A sample Physical Capacity Baseline page: a summary and where to focus on the left, and the readings for body composition, aerobic fitness, strength and movement on the right, each with its rating"
+                        alt="A sample Basal Baseline page: a summary and where to focus on the left, and the readings for body composition, aerobic fitness, strength and movement on the right, each with its rating"
                         width={1632}
                         height={2112}
                         sizes="(min-width: 1024px) 440px, 100vw"
