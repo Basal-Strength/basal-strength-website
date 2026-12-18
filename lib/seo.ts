@@ -4,11 +4,12 @@
 // cannot disagree with the pages.
 
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/launch";
+import { CONTACT_EMAIL, CONTACT_PHONE, PROFILES } from "@/lib/launch";
 import { offerings } from "@/lib/offerings";
 
 export const SITE_URL = "https://www.basalstrength.com";
 export const SITE_NAME = "Basal Strength";
+export const FOUNDER_NAME = "Fayaz Jaffer";
 
 // The home page title and description. The description is the same sentence
 // the Google Business Profile opens with.
@@ -18,6 +19,12 @@ export const HOME_DESCRIPTION =
   "Basal Strength measures body composition, strength and movement for adults in Austin, Texas, with strength measured in depth. From $300.";
 
 export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const FOUNDER_ID = `${SITE_URL}/about#founder`;
+
+// Where each offering is run. The Baseline is also in Dallas; the two
+// strength assessments are in Austin only.
+const AUSTIN = { "@type": "City", name: "Austin, Texas" };
+const DALLAS = { "@type": "City", name: "Dallas, Texas" };
 
 // The image a link to the site shows when it is shared: the logo on black,
 // 1200 by 630. One image for every page.
@@ -107,8 +114,30 @@ export function businessSchema() {
       addressRegion: "TX",
       addressCountry: "US",
     },
-    areaServed: { "@type": "City", name: "Austin, Texas" },
-    founder: { "@type": "Person", name: "Fayaz Jaffer" },
+    areaServed: [AUSTIN, DALLAS],
+    sameAs: PROFILES.map((profile) => profile.url),
+    founder: {
+      "@type": "Person",
+      "@id": FOUNDER_ID,
+      name: FOUNDER_NAME,
+      jobTitle: "Founder",
+      url: `${SITE_URL}${PAGES.about}`,
+    },
+  };
+}
+
+// The founder, as a person. The description is his own wording (2026-12-18).
+export function founderSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: FOUNDER_NAME,
+    jobTitle: "Founder",
+    worksFor: { "@id": BUSINESS_ID },
+    url: `${SITE_URL}${PAGES.about}`,
+    description:
+      "Founder of Basal Strength, former advisor to Fortune 100 companies and later in life dad.",
   };
 }
 
@@ -132,7 +161,7 @@ export function offeringsSchema() {
         name: offering.name,
         description: `${offering.different} ${offering.get}`,
         provider: { "@id": BUSINESS_ID },
-        areaServed: { "@type": "City", name: "Austin, Texas" },
+        areaServed: offering.key === "baseline" ? [AUSTIN, DALLAS] : [AUSTIN],
       },
     })),
   };

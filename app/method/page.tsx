@@ -11,7 +11,7 @@ import { offerings } from "@/lib/offerings";
 import { pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "How the assessment works · Basal Strength",
+  title: "How a strength assessment works in Austin · Basal Strength",
   description:
     "Intake, measurement, the report and the re-measure: how a Basal Strength assessment runs, what it is measured with, and who is in the room.",
   path: PAGES.method,

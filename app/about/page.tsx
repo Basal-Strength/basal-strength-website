@@ -2,10 +2,11 @@ import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/sections/Footer";
 import { LegChart } from "@/components/sections/LegChart";
-import { pageMeta, PAGES } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { FOUNDER_NAME, founderSchema, pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About the founder · Basal Strength",
+  title: `About ${FOUNDER_NAME}, founder of Basal Strength in Austin`,
   description:
     "Why Fayaz Jaffer started Basal Strength: a back that hurt at forty, a knee repaired twice, and the measurements that showed what to work on.",
   path: PAGES.about,
@@ -14,6 +15,8 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={founderSchema()} />
+
       <Header />
 
       <main>

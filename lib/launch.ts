@@ -23,6 +23,14 @@ export const CONTACT_EMAIL = "fayazjaffer@basalstrength.com";
 export const CONTACT_PHONE = "512-222-7580";
 export const CONTACT_PHONE_HREF = "tel:+15122227580";
 
+// The business's own profiles elsewhere (Fayaz, 2026-12-18). The footer links
+// to them and the structured data lists the same two, so they cannot differ.
+// LinkedIn's public address: the numbered one asks a visitor to sign in.
+export const PROFILES = [
+  { label: "Google", url: "https://maps.app.goo.gl/YEa69YhFqGGFVQru7" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/basal-strength" },
+] as const;
+
 export type BookingLink = {
   // null until the real link exists.
   url: string | null;

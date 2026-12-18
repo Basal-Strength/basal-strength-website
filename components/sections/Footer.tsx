@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROFILES } from "@/lib/launch";
 
 const footerLinks = [
   { href: "/offerings", label: "What it costs" },
@@ -17,11 +18,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-baseline justify-between gap-x-11 gap-y-4 px-8 py-11 max-sm:px-[18px]">
         <div>
           <div className="flex items-center gap-3">
-            <img
-              src="/handoff/basal-mark.svg"
-              alt=""
-              className="h-7 w-7"
-            />
+            <img src="/handoff/basal-mark.svg" alt="" className="h-7 w-7" />
 
             <div
               className="text-[26px] uppercase leading-none tracking-[-0.02em]"
@@ -53,6 +50,18 @@ export function Footer() {
               >
                 {link.label}
               </Link>
+            ))}
+
+            {PROFILES.map((profile) => (
+              <a
+                key={profile.url}
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--bs-grey-400)] transition-colors hover:text-white"
+              >
+                {profile.label}
+              </a>
             ))}
           </nav>
 

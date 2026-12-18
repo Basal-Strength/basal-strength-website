@@ -30,8 +30,8 @@ import { pageMeta, PAGES } from "@/lib/seo";
 const baseline = offerings.find((offering) => offering.key === "baseline")!;
 
 export const metadata = pageMeta({
-  title: `${baseline.name} · Basal Strength`,
-  description: `One 45 minute visit in Austin, and in Dallas from ${BASELINE_DALLAS_FROM}, places you across body composition, aerobic fitness, strength and movement. ${baseline.price}, with a DEXA scan and a 30 minute debrief.`,
+  title: `${baseline.name}: DEXA, strength and movement in Austin`,
+  description: `A 45 minute visit in Austin, or Dallas from ${BASELINE_DALLAS_FROM}, places you across body composition, aerobic fitness, strength and movement. ${baseline.price} with a DEXA scan.`,
   path: PAGES.baseline,
 });
 
@@ -207,7 +207,10 @@ export default function BaselinePage() {
                   { k: "One visit", v: "45 minutes" },
                   { k: "Debrief, by video", v: "30 minutes" },
                 ].map((fact) => (
-                  <div key={fact.k} className="bg-[var(--bs-ink)] px-5 py-4 max-sm:px-[10px] max-sm:py-3">
+                  <div
+                    key={fact.k}
+                    className="bg-[var(--bs-ink)] px-5 py-4 max-sm:px-[10px] max-sm:py-3"
+                  >
                     <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--bs-grey-400)] max-sm:min-h-[2.7em] max-sm:text-[9.5px] max-sm:leading-[1.35] max-sm:tracking-[0.08em]">
                       {fact.k}
                     </dt>

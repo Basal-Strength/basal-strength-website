@@ -22,7 +22,7 @@ import { offeringsFaqs } from "@/lib/faqs";
 import { offeringsSchema, pageMeta, PAGES } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "What it costs · Basal Strength",
+  title: "What a strength assessment costs in Austin · Basal Strength",
   description:
     "The Basal Baseline, the Targeted Strength Assessment and the Deep Dive Strength Assessment: what each one measures and what it costs.",
   path: PAGES.offerings,
