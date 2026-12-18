@@ -42,7 +42,7 @@ const cases: {
     title: "Equal strength in each leg, and the right doing more of the work",
     situation: "Thirty. He lifts four or five days a week and sprints.",
     found:
-      "One leg at a time, his legs pushed equally hard. Jumping from both feet, the right led on every jump, by about 13 percent. A second measurement agreed: holding a squat against a fixed bar, the left pushed less on every effort.",
+      "One leg at a time, his legs pushed equally hard. Jumping from both feet, the right led on every jump, by about 13 percent. A second measurement agreed: holding a squat against a fixed bar, the left pushed less on every effort, from the start of the push to its peak.",
     why: "Every jump he trains gives the right more of the work, so the left trains less. Jumping and sprinting ask both legs to do their share.",
     next: "The report put one-leg jumps and one-leg strength work first, so the left does its share.",
   },

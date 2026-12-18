@@ -4,6 +4,7 @@
 // indigo, right is amber, and a smaller gap is drawn paler.
 
 import type { ReactNode } from "react";
+import { HoldCurve } from "@/components/sections/HoldCurve";
 
 type Side = "left" | "right" | null;
 
@@ -1717,12 +1718,16 @@ function Study({
   gap,
   detail,
   divided = false,
+  chart = false,
   children,
 }: {
   move: string;
   gap: string;
   detail: string;
   divided?: boolean;
+  // A chart beside the figures: as tall as they are, centred in that height,
+  // and divided from them only where it sits on their row.
+  chart?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -1731,12 +1736,20 @@ function Study({
         divided
           ? "border-l border-[var(--bs-grey-200)] pl-8 max-sm:border-l-0 max-sm:pl-0"
           : ""
+      } ${
+        chart
+          ? "self-stretch xl:border-l xl:border-[var(--bs-grey-200)] xl:pl-8"
+          : ""
       }`}
     >
       <span className="mb-3 font-mono text-[10px] uppercase leading-[1.4] tracking-[0.14em] text-[var(--bs-grey-600)]">
         {move}
       </span>
-      {children}
+      {chart ? (
+        <div className="flex flex-1 items-center">{children}</div>
+      ) : (
+        children
+      )}
       <span className="mt-3 text-[17px] font-semibold leading-[1.2] tabular-nums text-[var(--bs-ink)]">
         {gap}
       </span>
@@ -1953,6 +1966,14 @@ export function CaseFigure({ figure }: { figure: CaseFigureKey }) {
         divided
       >
         <JumpBothFeet lower="left" gapPct={12.9} />
+      </Study>
+      <Study
+        move="Holding a squat against a fixed bar"
+        gap="Left 9 to 22% lower"
+        detail="start to peak, on all three full efforts · strongest shown"
+        chart
+      >
+        <HoldCurve />
       </Study>
     </Frame>
   );
