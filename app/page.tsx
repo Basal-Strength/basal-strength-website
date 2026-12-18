@@ -11,7 +11,9 @@ import { Founder } from "@/components/sections/Founder";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { WhoFor } from "@/components/sections/WhoFor";
+import { PageFaqs } from "@/components/sections/PageFaqs";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { homeFaqs } from "@/lib/faqs";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -44,6 +46,7 @@ export default function Home() {
         <PhysicianView />
         <Founder />
         <Offerings />
+        <PageFaqs title="Common questions" faqs={homeFaqs} />
         <Contact />
       </main>
 

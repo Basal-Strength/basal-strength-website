@@ -1,4 +1,4 @@
-// The questions answered on the offerings and Method pages. Prices and the
+// The questions answered on the home, offerings and Method pages. Prices and the
 // credit rule are read from lib/offerings.ts, so an answer cannot disagree
 // with the cards above it.
 
@@ -22,11 +22,46 @@ const recommendationsFaq: Faq = {
   answer: RECOMMENDATIONS,
 };
 
-export const offeringsFaqs: Faq[] = [
+// Three answers the home page repeats, so each is written once.
+const costFaq: Faq = {
+  question: "What does it cost?",
+  answer: `The ${baseline.name} is ${baseline.price}, the ${targeted.name} is ${targeted.price} and the ${deepDive.name} is ${deepDive.price}. ${baselineCredit}`,
+};
+
+const whereFaq: Faq = {
+  question: "Where do the visit and the sessions happen?",
+  answer: `${BASELINE_WHERE} ${ASSESSMENT_WHERE}`,
+};
+
+const diagnoseFaq: Faq = {
+  question: "Do you diagnose or treat?",
+  answer:
+    "No. We measure and report. Where something needs clinical eyes, the report says so and why. Your physician diagnoses and treats.",
+};
+
+// Asked before anything else, and answered only on the home page.
+export const firstFaqs: Faq[] = [
   {
-    question: "What does it cost?",
-    answer: `The ${baseline.name} is ${baseline.price}, the ${targeted.name} is ${targeted.price} and the ${deepDive.name} is ${deepDive.price}. ${baselineCredit}`,
+    question: "What is a strength assessment?",
+    answer:
+      "A strength assessment measures how strong you are with the instruments professional sport relies on: force plates, a dynamometer and a DEXA scan. Every movement is scaled to you, so you do not need to be an athlete. A gym tells you what you can lift. An assessment tells you how much force you produce, how your left side compares with your right, and which limits you can't feel yet. Ours is built to give you numbers you can trust and act on: for performance, for longevity and, most of all, for vitality in your later years.",
   },
+  {
+    question: "How is this different from a DEXA scan or a physical?",
+    answer:
+      "A DEXA scan shows how much muscle you have, not what it can do. A physical covers your heart and your blood. We measure how strong you are, directly, and every assessment includes a DEXA scan if you do not have one from the last 45 days.",
+  },
+  {
+    question: "Who is it for?",
+    answer:
+      "Adults who want to keep doing what they do. Most people come because they want to stay active for decades, keep getting hurt, are coming back after a break, or are losing weight and want to keep their strength. You do not need to have trained before for the Baseline or the Targeted assessment.",
+  },
+];
+
+export const homeFaqs: Faq[] = [...firstFaqs, costFaq, whereFaq, diagnoseFaq];
+
+export const offeringsFaqs: Faq[] = [
+  costFaq,
   {
     question: "Do I have to join a membership or a training program?",
     answer:
@@ -43,10 +78,7 @@ export const offeringsFaqs: Faq[] = [
     answer:
       "The Deep Dive includes one re-measure, 12 to 16 weeks later, on the findings you worked on. We only call something a change when it clears that measure's margin of error.",
   },
-  {
-    question: "Where do the visit and the sessions happen?",
-    answer: `${BASELINE_WHERE} ${ASSESSMENT_WHERE}`,
-  },
+  whereFaq,
   {
     question: "When can I book?",
     answer:
@@ -55,11 +87,7 @@ export const offeringsFaqs: Faq[] = [
 ];
 
 export const methodFaqs: Faq[] = [
-  {
-    question: "Do you diagnose or treat?",
-    answer:
-      "No. We measure and report. Where something needs clinical eyes, the report says so and why. Your physician diagnoses and treats.",
-  },
+  diagnoseFaq,
   {
     question: "Who are my results compared with?",
     answer:

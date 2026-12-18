@@ -3,7 +3,7 @@
 // policy changed there changes here.
 
 import { fits } from "@/components/sections/HowItFits";
-import { methodFaqs, offeringsFaqs } from "@/lib/faqs";
+import { firstFaqs, methodFaqs, offeringsFaqs } from "@/lib/faqs";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/launch";
 import { bands, notes, offerings, resultsLine } from "@/lib/offerings";
 import { PAGES, SITE_URL } from "@/lib/seo";
@@ -62,7 +62,7 @@ function build(): string {
 
   lines.push("", "## Questions and answers", "");
 
-  for (const faq of [...offeringsFaqs, ...methodFaqs]) {
+  for (const faq of [...firstFaqs, ...offeringsFaqs, ...methodFaqs]) {
     lines.push(`### ${faq.question}`, "", faq.answer, "");
   }
 
